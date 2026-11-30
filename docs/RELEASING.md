@@ -18,8 +18,9 @@ or `main` and on every pull request.
 versions come from the GitHub Release tag; changing the channel needs no version commit.
 
 `guide_version` in the same file is the version of the in-game guide (`X.Y.Z`, never with a channel suffix), shared
-by every Minecraft version. It changes only when the guide's information changes, not with `mod_version`: PATCH for
-corrections or clarifications of existing text, MINOR when a feature is added, changed or removed in the guide. The
+by every Minecraft version. Any change to the guide's information (added, changed or removed) moves it one step,
+each digit going from 0 to 9 (`0.1.8` -> `0.1.9`, `0.1.9` -> `0.2.0`); it does not follow `mod_version` and stays the
+same when the guide did not change. The
 build writes it to `[modproperties.dimensionalfluxminer] guideVersion` in `META-INF/neoforge.mods.toml`, the guide
 cover shows it, and `validate-release.sh` checks its format and the value in each distribution JAR.
 

@@ -21,7 +21,7 @@ class ReleaseChecks(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory(prefix="dfm-release-")
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        self.write("gradle.properties", "mod_id=dimensionalfluxminer\nmod_version=0.2.8\n")
+        self.write("gradle.properties", "mod_id=dimensionalfluxminer\nmod_version=0.2.8\nguide_version=0.2.8\n")
         self.write("settings.gradle.kts", 'versions("1.21.1", "26.1.2", "26.3")\n')
         for version in VERSIONS:
             java = "21" if version == "1.21.1" else "25"
@@ -106,7 +106,7 @@ class ReleaseChecks(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
 
     def test_pinned_channel_must_match(self):
-        self.write("gradle.properties", "mod_id=dimensionalfluxminer\nmod_version=0.2.8-beta.1\n")
+        self.write("gradle.properties", "mod_id=dimensionalfluxminer\nmod_version=0.2.8-beta.1\nguide_version=0.2.8\n")
         self.assert_selection("v0.2.8-beta.1", VERSIONS, "0.2.8-beta.1", "beta")
         result, _ = self.run_check(TAG="v0.2.8-beta.2", PRERELEASE="true")
         self.assertNotEqual(result.returncode, 0)
@@ -120,12 +120,21 @@ class ReleaseChecks(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(json.loads(outputs["versions"]), VERSIONS)
 
-    def jar(self, version, mc):
+    def test_guide_version_must_be_plain(self):
+        for guide in ("", "0.2", "0.2.8-beta.1", "v0.2.8"):
+            with self.subTest(guide=guide):
+                self.write("gradle.properties",
+                           f"mod_id=dimensionalfluxminer\nmod_version=0.2.8\nguide_version={guide}\n")
+                result, _ = self.run_check("versions")
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("guide_version", result.stderr)
+
+    def jar(self, version, mc, guide="0.2.8"):
         path = self.root / f"versions/{mc}/build/libs/dimensionalfluxminer-{mc}-{version}.jar"
         path.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(path, "w") as archive:
             archive.writestr("META-INF/neoforge.mods.toml",
-                             f'version="{version}"\nversionRange="[{mc}]"\n')
+                             f'version="{version}"\nversionRange="[{mc}]"\nguideVersion="{guide}"\n')
         return path
 
     def test_beta_artifact(self):
@@ -140,6 +149,12 @@ class ReleaseChecks(unittest.TestCase):
         self.jar("0.2.8-beta.1", "1.21.1")
         result, _ = self.run_check("artifact", VERSION="0.2.8", MINECRAFT="1.21.1")
         self.assertNotEqual(result.returncode, 0)
+
+    def test_wrong_artifact_guide_version(self):
+        self.jar("0.2.8", "26.3", guide="0.2.7")
+        result, _ = self.run_check("artifact", VERSION="0.2.8", MINECRAFT="26.3")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Guide version", result.stderr)
 
 
 if __name__ == "__main__":

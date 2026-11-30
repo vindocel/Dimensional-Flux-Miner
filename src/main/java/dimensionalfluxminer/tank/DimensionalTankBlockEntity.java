@@ -309,9 +309,18 @@ public class DimensionalTankBlockEntity extends dimensionalfluxminer.content.Tag
     }
 
     //?}
-    /** Makes a personal code public again and gives the personal item back (none in creative). */
+    /**
+     * Whether {@code player} may change this tank: anyone on a public tank, only the owner on a personal one. Other
+     * players can still fill and drain a personal tank, but not change its code, padlock, sides or automation, clear it
+     * or make it public. A null player is a server-side call (tests, scripts) and is always allowed.
+     */
+    public boolean mayConfigure(Player player) {
+        return player == null || code.owner().map(owner -> owner.equals(player.getUUID())).orElse(true);
+    }
+
+    /** Makes a personal code public again and gives the personal item back (none in creative); only its owner can. */
     public boolean makePublic(Player player) {
-        if (channelLocked || !code.personal()) {
+        if (channelLocked || !code.personal() || !mayConfigure(player)) {
             return false;
         }
         setCode(code.withoutOwner());
@@ -662,6 +671,11 @@ public class DimensionalTankBlockEntity extends dimensionalfluxminer.content.Tag
 
     /** Applies a validated GUI button press on the server. */
     public boolean handleButton(Player player, int id) {
+        boolean container = id >= BUTTON_CONTAINER && id < BUTTON_CONTAINER + kind.chambers();
+        if (!container && !mayConfigure(player)) {
+            // A personal tank of another player: filling and draining only.
+            return false;
+        }
         if (id == BUTTON_CHANNEL_LOCK) {
             return setChannelLocked(!channelLocked);
         }

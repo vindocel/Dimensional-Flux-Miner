@@ -1112,6 +1112,40 @@ public final class TankGameTests {
         helper.succeed();
     }
 
+    /** Another player can fill and drain a personal tank, but not change it, clear it or make it public. */
+    @GameTest(template = "empty_small")
+    public static void personalTankOnlyItsOwnerChanges(GameTestHelper helper) {
+        DimensionalTankBlockEntity tank = place(helper, FIRST, TankKind.SINGLE, code(DyeColor.ORANGE, DyeColor.GRAY, DyeColor.ORANGE));
+        var owner = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        var other = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        helper.assertFalse(owner.getUUID().equals(other.getUUID()), "two different players");
+        helper.assertTrue(tank.makePersonal(owner, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND)),
+                "personal for the owner");
+        // A previous run may have left liquid in this player's channel.
+        tank.channel().set(0, FluidStack.EMPTY);
+        //? if >=26.1 {
+        face(helper, tank, RelativeFace.BACK).fill(water(BUCKET), FluidTanks.FluidAction.EXECUTE);
+        //?} else {
+        /*face(helper, tank, RelativeFace.BACK).fill(water(BUCKET), IFluidHandler.FluidAction.EXECUTE);
+        *///?}
+        TankCode code = tank.code();
+        helper.assertTrue(tank.mayConfigure(owner) && !tank.mayConfigure(other) && tank.mayConfigure(null), "only the owner configures");
+        helper.assertFalse(tank.handleButton(other, DimensionalTankBlockEntity.BUTTON_CODE_BASE + DyeColor.RED.getId()), "color refused");
+        helper.assertFalse(tank.handleButton(other, DimensionalTankBlockEntity.BUTTON_CLEAR), "clear refused");
+        helper.assertFalse(tank.handleButton(other, DimensionalTankBlockEntity.BUTTON_CHANNEL_LOCK), "padlock refused");
+        helper.assertFalse(tank.handleButton(other, DimensionalTankBlockEntity.BUTTON_PERSONAL), "personal button refused");
+        helper.assertFalse(tank.handleButton(other, AbstractMachineBlockEntity.BUTTON_AUTO_INPUT_FLUID), "automation refused");
+        helper.assertFalse(tank.handleButton(other, AbstractMachineBlockEntity.BUTTON_SIDE_CLEAR_ALL), "sides refused");
+        helper.assertFalse(tank.makePublic(other), "only the owner makes it public");
+        helper.assertTrue(tank.code().equals(code) && !tank.channelLocked() && !tank.autoInputFluid(), "nothing changed");
+        helper.assertTrue(tank.chamber(0).is(Fluids.WATER) && tank.chamber(0).getAmount() == BUCKET, "the liquid stays");
+        helper.assertTrue(other.getInventory().countItem(net.minecraft.world.item.Items.DIAMOND) == 0, "no diamond for the other player");
+        helper.assertTrue(tank.handleButton(owner, AbstractMachineBlockEntity.BUTTON_AUTO_INPUT_FLUID), "the owner still configures");
+        helper.assertTrue(tank.makePublic(owner) && !tank.code().personal(), "the owner makes it public");
+        helper.assertTrue(tank.mayConfigure(other), "a public tank is open to everyone");
+        helper.succeed();
+    }
+
     /** A full dual tank ejecting each chamber into a single tank at its side empties completely. */
     @GameTest(template = "empty_small")
     public static void dualEjectsEverythingToBothSides(GameTestHelper helper) {

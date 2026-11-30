@@ -383,7 +383,7 @@ Which blocks and creatures are affected is controlled by tags, see [7](#7-dimens
 
 | Key | What it does |
 |---|---|
-| `tank.personalItem` | Item that makes a tank's code personal (a channel of its own for the player who used it, apart from the public one with the same colors). Sneaking and using the tank with an empty hand makes it public again and gives the item back. An unknown ID falls back to the diamond |
+| `tank.personalItem` | Item that makes a tank's code personal (a channel of its own for the player who used it, apart from the public one with the same colors). Only the owner can change a personal tank or make it public again (sneaking and using the tank with an empty hand gives the item back); other players can only fill and drain it. An unknown ID falls back to the diamond |
 | `tank.anarchyMode` | `true`: a broken personal tank drops as a public tank plus the personal item. `false` (default): the item keeps the owner |
 | `tank.containerTicks` | Game ticks per container conversion in each single tank slot; default 5 (0.25 s at 20 TPS). Timers are independent and saved; extra calls in the same tick do not accelerate them. New items restart their slot's timer; blocked operations retry after another interval. This applies to the two GUI slots, including buckets and data recipes; direct player fluid interactions and fluid pipes keep their existing behavior |
 

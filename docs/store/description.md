@@ -47,6 +47,7 @@ Around it: the **Mechanical Crusher**, the **Electric Furnace**, the **Dimension
 - 🗺️ **World maps** show the corrupted land in purple shades, trees included.
 - 🔥 **Netherite alloy**: 1 gold ingot + 1 netherite scrap make a netherite ingot in the Electric Furnace.
 - 🧪 **More compatibility with other mods**: the Electric Furnace now runs more alloys and furnace recipes from other mods.
+- 🔐 **Personal tanks stay yours**: other players can fill and drain them, but only you can change the code, padlock, sides, clear or make them public. Thanks to [Navaronee](https://www.curseforge.com/members/navaronee/projects) for the report.
 
 ---
 

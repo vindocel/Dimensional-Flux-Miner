@@ -27,6 +27,8 @@
 - Corrupted Leaves drop purple falling leaf particles on Minecraft 26.1.2 and 26.3 instead of white ones.
 - FTB Chunks maps now show corrupted land in purple shades: corrupted trees lighter, corrupted grass in the middle, and corrupted dirt and stone darker, instead of green trees.
 
+- Fixed other players being able to change a personal Dimensional Tank: only its owner can now change its code, padlock, sides and automation, clear its liquid or make it public; other players can still fill and drain it. Thanks to [Navaronee](https://www.curseforge.com/members/navaronee/projects) for the report on Dimensional Flux.
+- Guide version 0.3.0: the Personal code page says that other players can only fill and drain a personal tank.
 - Updated the Minecraft 26.3 build to NeoForge 26.3.0.103.
 - Added a tank recipe: one Calcite block and 250 mB of Liquid Experience produce one Nautilus Shell, explained in the guide.
 - Added Memory of the Ocean, earned by creating a Nautilus Shell in a tank.

@@ -17,6 +17,12 @@ or `main` and on every pull request.
 `gradle.properties` holds the base version of the open update (`mod_version=0.2.9`). Alpha, beta and stable
 versions come from the GitHub Release tag; changing the channel needs no version commit.
 
+`guide_version` in the same file is the version of the in-game guide (`X.Y.Z`, never with a channel suffix), shared
+by every Minecraft version. It changes only when the guide's information changes, not with `mod_version`: PATCH for
+corrections or clarifications of existing text, MINOR when a feature is added, changed or removed in the guide. The
+build writes it to `[modproperties.dimensionalfluxminer] guideVersion` in `META-INF/neoforge.mods.toml`, the guide
+cover shows it, and `validate-release.sh` checks its format and the value in each distribution JAR.
+
 | GitHub tag | Minecraft versions selected | Store versions |
 |---|---|---|
 | `v0.2.9` | All configured versions | `v0.2.9+1.21.1`, `v0.2.9+26.1.2`, `v0.2.9+26.3` |

@@ -14,9 +14,10 @@ description='''
 A miner that never digs: it turns energy into the ores of your dimension. With a crusher, an electric furnace and an animated guide.
 '''
 
-# Icon in the mod list of the Catalogue mod.
+# Icon in the mod list of the Catalogue mod; guideVersion is the version of the in-game guide (guide_version).
 [modproperties.${mod_id}]
     catalogueImageIcon="icon.png"
+    guideVersion="${guide_version}"
 
 [[mixins]]
 config="${mod_id}.mixins.json"

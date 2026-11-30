@@ -2,6 +2,7 @@
 
 ## 0.2.9 (since 0.2.8)
 
+- The guide cover now shows the guide version, which changes only when the guide's information changes.
 - Added a full-screen configuration editor under Mods, with four tabs, animated switches, contextual help, validated lists and per-option resets. Changes apply only with Done; server options are editable in a loaded singleplayer world, and script-controlled values remain read-only.
 - The configuration help panel shows an example picture for options with a visible effect: the guide's speed and energy tables, machine screen appearance and Dimensional Death.
 - Server clients now receive the effective configuration and script ownership, so the guide and configuration screen show the server's actual values.

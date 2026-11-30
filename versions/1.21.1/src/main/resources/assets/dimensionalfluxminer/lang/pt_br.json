@@ -416,6 +416,7 @@
   "guide.dimensionalfluxminer.alias.dimensionalfluxminer.ventilation_unit": "ventilação",
   "guide.dimensionalfluxminer.cover.title": "Guia do Fluxo Dimensional",
   "guide.dimensionalfluxminer.cover.subtitle": "Manual para quem não gosta de cavar",
+  "guide.dimensionalfluxminer.cover.version": "Versão do guia %s",
   "guide.dimensionalfluxminer.cover.intro": "Aqui moram os segredos das máquinas que trituram, fundem e fazem minérios surgirem do nada. Leia com calma e mantenha a vovó longe do Dreno.",
   "guide.dimensionalfluxminer.index.title": "Sumário",
   "guide.dimensionalfluxminer.index.howto": "Clique num tópico ou vire a página.",

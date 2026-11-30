@@ -6,6 +6,7 @@ import net.minecraft.client.renderer.RenderPipelines;
 import dimensionalfluxminer.DimensionalFluxMiner;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 //? if >=26.1 {
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 //?} else {
@@ -18,6 +19,7 @@ import net.minecraft.resources.Identifier;
 /*import net.minecraft.resources.ResourceLocation;
 *///?}
 import net.minecraft.util.FormattedCharSequence;
+import net.neoforged.fml.ModList;
 
 /**
  * The guide laid out as book pages: the presentation (left) and the contents (right) open the book, then every
@@ -73,10 +75,16 @@ final class GuideBook {
     }
 
     private void layout() {
-        for (GuideElement e : List.of(new Emblem(), new CenteredText(Component.translatable("guide.dimensionalfluxminer.cover.title"),
-                        GuideElements.HEADING), new CenteredText(Component.translatable("guide.dimensionalfluxminer.cover.subtitle"),
-                        GuideElements.MUTED), new GuideElements.Spacer(2),
-                new GuideElements.Text(Component.translatable("guide.dimensionalfluxminer.cover.intro")))) {
+        List<GuideElement> cover = new ArrayList<>(List.of(new Emblem(),
+                new CenteredText(Component.translatable("guide.dimensionalfluxminer.cover.title"), GuideElements.HEADING),
+                new CenteredText(Component.translatable("guide.dimensionalfluxminer.cover.subtitle"), GuideElements.MUTED)));
+        String version = guideVersion();
+        if (version != null) {
+            cover.add(new CenteredText(Component.translatable("guide.dimensionalfluxminer.cover.version", version), GuideElements.MUTED));
+        }
+        cover.add(new GuideElements.Spacer(2));
+        cover.add(new GuideElements.Text(Component.translatable("guide.dimensionalfluxminer.cover.intro")));
+        for (GuideElement e : cover) {
             add(e, null);
         }
         closePage();
@@ -103,6 +111,18 @@ final class GuideBook {
         if (pages.size() % 2 == 1) {
             decoratedPage();
         }
+    }
+
+    /**
+     * The guide's own version: the guideVersion property of the mod metadata (guide_version in gradle.properties),
+     * which changes only when the guide's information changes. Null when the metadata has none.
+     */
+    static String guideVersion() {
+        return ModList.get().getModContainerById(DimensionalFluxMiner.MOD_ID)
+                .map(container -> container.getModInfo().getModProperties().get("guideVersion"))
+                .map(Objects::toString)
+                .filter(value -> !value.isBlank())
+                .orElse(null);
     }
 
     private void decoratedPage() {

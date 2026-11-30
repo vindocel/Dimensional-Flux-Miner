@@ -175,6 +175,7 @@ val replaceProperties = mapOf(
     "mod_name" to property("mod_name") as String,
     "mod_license" to property("mod_license") as String,
     "mod_version" to releaseVersion,
+    "guide_version" to property("guide_version") as String,
     "mod_logo" to property("mod_logo") as String,
     "mod_enum_extensions" to property("mod_enum_extensions") as String,
 )

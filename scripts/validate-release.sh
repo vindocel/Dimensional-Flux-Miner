@@ -26,6 +26,9 @@ mod_id="$(property mod_id)"
 mod_version="$(property mod_version)"
 [[ "$mod_version" =~ $BASE_RE || "$mod_version" =~ $CHANNEL_RE ]] \
   || die "Invalid mod_version $mod_version (expected X.Y.Z, or X.Y.Z-alpha.N / X.Y.Z-beta.N)"
+# Version of the in-game guide: X.Y.Z, never with a channel suffix.
+guide_version="$(property guide_version)"
+[[ "$guide_version" =~ $BASE_RE ]] || die "Invalid guide_version $guide_version (expected X.Y.Z)"
 
 # The versions(...) list of settings.gradle.kts, each with its versions/<minecraft> folder.
 configured_versions() {
@@ -151,8 +154,9 @@ case "$mode" in
     metadata="$(unzip -p "$jar" META-INF/neoforge.mods.toml)" || die "NeoForge metadata missing from JAR"
     grep -Fq "version=\"$VERSION\"" <<< "$metadata" || die "Mod version metadata is not $VERSION"
     grep -Fq "versionRange=\"[$MINECRAFT]\"" <<< "$metadata" || die "Minecraft metadata range is not [$MINECRAFT]"
+    grep -Fq "guideVersion=\"$guide_version\"" <<< "$metadata" || die "Guide version metadata is not $guide_version"
     output jar "$jar"
-    echo "Artifact $jar: version $VERSION, Minecraft $MINECRAFT"
+    echo "Artifact $jar: version $VERSION, guide $guide_version, Minecraft $MINECRAFT"
     ;;
 
   *)

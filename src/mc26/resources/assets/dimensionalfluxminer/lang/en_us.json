@@ -451,6 +451,7 @@
   "guide.dimensionalfluxminer.alias.dimensionalfluxminer.ventilation_unit": "ventilation",
   "guide.dimensionalfluxminer.cover.title": "Dimensional Flux Guide",
   "guide.dimensionalfluxminer.cover.subtitle": "A manual for those who hate digging",
+  "guide.dimensionalfluxminer.cover.version": "Guide version %s",
   "guide.dimensionalfluxminer.cover.intro": "Here live the secrets of machines that crush, smelt and make ores appear out of nothing. Read calmly and keep grandma away from the Drain.",
   "guide.dimensionalfluxminer.index.title": "Contents",
   "guide.dimensionalfluxminer.index.howto": "Click a topic or turn the page.",

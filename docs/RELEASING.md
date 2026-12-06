@@ -64,8 +64,11 @@ between jobs and checked again before upload. Only the upload jobs use the `mana
 
 Before uploading each Minecraft version, `scripts/check-published.py` queries CurseForge and Modrinth independently.
 It recognizes the exact store version name (with or without its leading `v`) or the existing JAR filename, for the
-selected Minecraft version and NeoForge loader. CurseForge metadata temporarily comes from the public
-[CFWidget API](https://cfwidget.com/#api), without a read key; Modrinth still uses its official API.
+selected Minecraft version and NeoForge loader. The script checks the public [CFWidget API](https://cfwidget.com/#api)
+first. If that request fails, is still pending, or returns invalid data, it tries the public
+[Curse Tools API](https://curse.tools/) for the same project ID. Both requests are credential-free. Curse Tools
+must return a valid page to confirm a match and a complete, consistent file listing to confirm absence.
+Modrinth uses its official API.
 CFWidget caches responses for up to one hour. A recently uploaded file may therefore be absent: avoid
 individual/grouped releases or reruns for the same store version within that window, and verify the
 CurseForge file list before retrying. A missing result is not a guarantee against duplicate uploads.
@@ -74,7 +77,8 @@ If `v0.2.9+1.21.1` was already uploaded and a later GitHub Release uses `v0.2.9`
 where it already exists. The 26.1.2 and 26.3 uploads still proceed. If a version exists on only one store, the workflow
 uploads it only to the other store. Existing files, versions and changelogs are not replaced.
 
-A store lookup error stops that target's uploads instead of treating it as missing. Publication jobs for the same
+If both CurseForge providers fail to verify the version, or the Modrinth lookup fails, the check stops that
+target's uploads before writing any publication outputs. Publication jobs for the same
 store version are serialized across different GitHub tags. Only versions returned by the store API can be detected;
 files still awaiting approval or otherwise hidden from the API may not appear yet. No remote publication is atomic
 across stores; a rerun checks again and completes the remaining uploads.
@@ -125,8 +129,8 @@ The `management` environment holds:
 | Variable | `ID_DO_CURSEFORGE` | Numeric CurseForge project ID |
 | Variable | `ID_DO_MODRINTH` | Modrinth project ID or slug |
 
-`CURSEFORGE_TOKEN` is used only for uploads through `X-Api-Token`. The temporary CFWidget metadata
-lookup sends no credentials. An official CurseForge Core API key has been requested; switching back to
+`CURSEFORGE_TOKEN` is used only for uploads through `X-Api-Token`. The public CurseForge metadata
+lookups send no credentials. An official CurseForge Core API key has been requested. Switching back to
 the official API will require a code/workflow change and a separate `CURSEFORGE_API_KEY` read secret
 in `management`. Adding that secret alone does not switch this workflow.
 Keep credentials in GitHub secrets, never in source or release notes.

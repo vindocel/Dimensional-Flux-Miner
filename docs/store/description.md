@@ -9,9 +9,9 @@ The **Dimensional Flux Miner** makes the ores of the dimension it stands in **ap
 Around it: the **Mechanical Crusher**, the **Electric Furnace**, the **Dimensional Tanks** and an animated **Dimensional Flux Guide** that explains everything in game.
 
 > ## 🌐 Showcase
-> See every machine, the Dimensional Death and the guide in action on the **[Dimensional Flux Miner showcase](https://vindocel.github.io/Showcase-DFM/)**.
+> See every machine, the Dimensional Death and the guide in action on the **[Dimensional Flux Miner showcase](https://showcase.dlabs.vip/dfm.html)**.
 >
-> [![Visit the showcase](https://img.shields.io/badge/Visit%20the%20showcase-vindocel.github.io%2FShowcase--DFM-8A5CF5?style=for-the-badge)](https://vindocel.github.io/Showcase-DFM/)
+> [![Visit the showcase](https://img.shields.io/badge/Visit%20the%20showcase-showcase.dlabs.vip%2Fdfm.html-8A5CF5?style=for-the-badge)](https://showcase.dlabs.vip/dfm.html)
 
 💬 Join [Dimensional Labs on Discord](https://discord.gg/YT2yQt4uPW), the shared community for BiggerReactors-Rework, Dimensional Flux Miner and Dimensional Flux. Ask questions, report bugs and share your builds with other players.
 
@@ -212,6 +212,6 @@ Yes.
 
 ---
 
-🌐 See it all in action on the [showcase](https://vindocel.github.io/Showcase-DFM/).
+🌐 See it all in action on the [showcase](https://showcase.dlabs.vip/dfm.html).
 
 🐛 Found a bug or have an idea? Open an issue on [GitHub](https://github.com/vindocel/Dimensional-Flux-Miner/issues).

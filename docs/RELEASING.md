@@ -103,9 +103,9 @@ Every Minecraft version lives on the same branch. **Stonecutter** builds each on
 
   The code of the active version is plain, the others stay commented. Git always holds the sources in the
   `26.1.2` layout (`vcsVersion` in `settings.gradle.kts`, `stonecutter active` in `stonecutter.gradle.kts`).
-- **Resources**: `src/main/resources` holds what every version shares; `src/mc26/resources` what 26.1.2 and 26.3
-  share (their data and asset formats); `versions/<minecraft>/src/main/resources` what only that version has. A file
-  lives in exactly one of these places for each version.
+- **Resources**: `src/main/resources` is shared by every version, `src/mc26/resources` by 26.1.2 and 26.3, and
+  `src/mc-pre-26.3/resources` by 1.21.1 and 26.1.2. `versions/<minecraft>/src/main/resources` holds resources unique
+  to that version. Each resource path must come from only one layer per target.
 - **Optional integrations** without a build for a version stay out of its compilation (`build.gradle.kts`): EMI and
   Polymorph exist only on 1.21.1, REI on 1.21.1 and 26.1.2.
 - **Development clients**: run `./gradlew :<minecraft>:runClient` to use `run/<minecraft>` with that version's own

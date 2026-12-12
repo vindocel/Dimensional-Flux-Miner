@@ -9,7 +9,7 @@ The **Dimensional Flux Miner** makes the ores of the dimension it stands in **ap
 Around it: the **Mechanical Crusher**, the **Electric Furnace**, the **Dimensional Tanks** and an animated **Dimensional Flux Guide** that explains everything in game.
 
 > ## 🌐 Showcase
-> See every machine, the Dimensional Death and the guide in action on the **[Dimensional Flux Miner showcase](https://showcase.dlabs.vip/dfm.html)**.
+> See every machine and the Dimensional Death on the **[Dimensional Flux Miner showcase](https://showcase.dlabs.vip/dfm.html)** and read the [complete guide](https://showcase.dlabs.vip/dfm-guia.html).
 >
 > [![Visit the showcase](https://img.shields.io/badge/Visit%20the%20showcase-showcase.dlabs.vip%2Fdfm.html-8A5CF5?style=for-the-badge)](https://showcase.dlabs.vip/dfm.html)
 

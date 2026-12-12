@@ -43,10 +43,12 @@ sourceSets.main {
         }
     }
     resources {
-        // src/main/resources: every version. src/mc26/resources: 26.1.2 and 26.3 (formats of the 26.x data and
-        // assets). versions/<minecraft>/src/main/resources (added by Stonecutter): this version only.
+        // Stonecutter adds src/main/resources and versions/<minecraft>/src/main/resources.
         if (mc26) {
             srcDir(rootProject.file("src/mc26/resources"))
+        }
+        if (sc.eval(minecraftVersion, "<26.3")) {
+            srcDir(rootProject.file("src/mc-pre-26.3/resources"))
         }
         exclude("**/*.bbmodel")
     }

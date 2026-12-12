@@ -13,9 +13,10 @@ holds each one's own values and `build.gradle.kts` builds each as the Gradle pro
   … `//?}`, and `>=26.3` for what only 26.3 has) choose the lines; Git holds the 26.1.2 layout (the other versions'
   lines stay commented). Classes that exist on one side only (for example `machine.transfer.Transfer`, `recipe.Recipes`,
   `content.TagBlockEntity`) are wrapped whole in a condition.
-- Resources: `src/main/resources` is shared by every version, `src/mc26/resources` by 26.1.2 and 26.3,
-  `versions/<minecraft>/src/main/resources` belongs to one version (loot tables, recipes, item models and other formats
-  that changed). `src/main/templates/META-INF/neoforge.mods.toml` is shared; its Catalogue logo entry is `mod_logo`.
+- Resources: `src/main/resources` is shared by every version, `src/mc26/resources` by 26.1.2 and 26.3, and
+  `src/mc-pre-26.3/resources` by 1.21.1 and 26.1.2. `versions/<minecraft>/src/main/resources` belongs to one version.
+  Each resource path must come from only one layer per target. `src/main/templates/META-INF/neoforge.mods.toml` is
+  shared; its Catalogue logo entry is `mod_logo`.
 - Optional integrations without a build for a version are left out of its compile by `build.gradle.kts`: EMI and
   Polymorph exist only on 1.21.1, REI on 1.21.1 and 26.1.2.
 - Runs: `:<minecraft>:runClient` uses `run/<minecraft>` for independent mods, settings and saves. `runGameTestServer`

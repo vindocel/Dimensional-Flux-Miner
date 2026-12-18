@@ -3,8 +3,11 @@ package dimensionalfluxminer.compat.jei;
 import dimensionalfluxminer.DimensionalFluxMiner;
 import dimensionalfluxminer.client.screen.CrusherLayout;
 import dimensionalfluxminer.client.screen.ElectricFurnaceLayout;
-import dimensionalfluxminer.client.screen.FluidGauge;
+import dimensionalfluxminer.client.screen.MachineScreen;
 import dimensionalfluxminer.client.screen.TankRecipeLayout;
+import steelframe.api.paint.Canvas;
+import steelframe.api.theme.Theme;
+import steelframe.api.widget.FluidGauge;
 import dimensionalfluxminer.compat.RecipeViewerData;
 import dimensionalfluxminer.compat.RecipeViewers;
 import dimensionalfluxminer.crusher.CrusherProcessing;
@@ -13,7 +16,6 @@ import dimensionalfluxminer.registry.DfmBlocks;
 import java.util.List;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
-import dimensionalfluxminer.client.screen.DfmScreen;
 import java.util.Optional;
 import mezz.jei.api.gui.builder.IClickableIngredientFactory;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -159,17 +161,12 @@ public class DfmJeiPlugin implements IModPlugin {
         if (!enabled()) {
             return;
         }
-        registration.addGenericGuiContainerHandler(DfmScreen.class, new IGuiContainerHandler<DfmScreen<?>>() {
+        registration.addGenericGuiContainerHandler(MachineScreen.class, new IGuiContainerHandler<MachineScreen<?>>() {
             @Override
             public Optional<? extends IClickableIngredient<?>> getClickableIngredientUnderMouse(IClickableIngredientFactory factory,
-                                                                                              DfmScreen<?> screen, double mouseX, double mouseY) {
+                                                                                              MachineScreen<?> screen, double mouseX, double mouseY) {
                 return screen.machineItemAt(mouseX, mouseY)
                         .flatMap(item -> factory.createBuilder(item.stack()).buildWithArea(item.x(), item.y(), 16, 16));
-            }
-
-            @Override
-            public List<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas(DfmScreen<?> screen) {
-                return screen.outsideAreas();
             }
         });
     }
@@ -235,7 +232,7 @@ public class DfmJeiPlugin implements IModPlugin {
         /*public void draw(dimensionalfluxminer.recipe.TankContainerRecipe recipe, IRecipeSlotsView slots, net.minecraft.client.gui.GuiGraphics g,
         *///?}
                          double mouseX, double mouseY) {
-            TankRecipeLayout.drawEmptySideAndArrow(g, 0, 0, recipe.filling());
+            TankRecipeLayout.drawEmptySideAndArrow(Canvas.of(g, Minecraft.getInstance().font, Theme.LIGHT), 0, 0, recipe.filling());
         }
     }
 
@@ -246,7 +243,7 @@ public class DfmJeiPlugin implements IModPlugin {
         //?} else {
         /*public void render(net.minecraft.client.gui.GuiGraphics g, net.neoforged.neoforge.fluids.FluidStack fluid) {
         *///?}
-            FluidGauge.drawNarrow(g, 0, 0, fluid, fluid.getAmount());
+            FluidGauge.draw(Canvas.of(g, Minecraft.getInstance().font, Theme.LIGHT), 0, 0, FluidGauge.MIN_WIDTH, fluid, fluid.getAmount());
         }
 
         @Override
@@ -256,7 +253,7 @@ public class DfmJeiPlugin implements IModPlugin {
 
         @Override
         public int getWidth() {
-            return FluidGauge.NARROW_WIDTH;
+            return FluidGauge.MIN_WIDTH;
         }
 
         @Override
@@ -312,8 +309,9 @@ public class DfmJeiPlugin implements IModPlugin {
         //?} else {
         /*public void draw(CrusherProcessing.Display recipe, IRecipeSlotsView view, GuiGraphics g, double mouseX, double mouseY) {
         *///?}
-            CrusherLayout.drawMechanism(g, 0, 0, CrusherLayout.WIDTH);
-            CrusherLayout.drawPreview(g, 0, 0, 4000);
+            Canvas c = Canvas.of(g, Minecraft.getInstance().font, Theme.LIGHT);
+            CrusherLayout.drawMechanism(c, 0, 0, CrusherLayout.WIDTH);
+            CrusherLayout.drawPreview(c, 0, 0, 4000);
         }
     }
 
@@ -371,8 +369,9 @@ public class DfmJeiPlugin implements IModPlugin {
         //?} else {
         /*public void draw(RecipeViewerData.FurnaceDisplay recipe, IRecipeSlotsView view, GuiGraphics g, double mouseX, double mouseY) {
         *///?}
-            ElectricFurnaceLayout.drawElement(g, 1, 1, ElectricFurnaceLayout.Variant.FURNACE);
-            ElectricFurnaceLayout.previewHeat(g, 1, 1, ElectricFurnaceLayout.Variant.FURNACE, recipe.cookTicks() * 50L);
+            Canvas c = Canvas.of(g, Minecraft.getInstance().font, Theme.LIGHT);
+            ElectricFurnaceLayout.drawElement(c, 1, 1, ElectricFurnaceLayout.Variant.FURNACE);
+            ElectricFurnaceLayout.previewHeat(c, 1, 1, ElectricFurnaceLayout.Variant.FURNACE, recipe.cookTicks() * 50L);
         }
 
         @Override
@@ -445,8 +444,9 @@ public class DfmJeiPlugin implements IModPlugin {
         //?} else {
         /*public void draw(RecipeHolder<AlloyingRecipe> recipe, IRecipeSlotsView view, GuiGraphics g, double mouseX, double mouseY) {
         *///?}
-            ElectricFurnaceLayout.drawElement(g, 1, 1, ElectricFurnaceLayout.Variant.ALLOY);
-            ElectricFurnaceLayout.previewHeat(g, 1, 1, ElectricFurnaceLayout.Variant.ALLOY, recipe.value().processingTicks() * 50L);
+            Canvas c = Canvas.of(g, Minecraft.getInstance().font, Theme.LIGHT);
+            ElectricFurnaceLayout.drawElement(c, 1, 1, ElectricFurnaceLayout.Variant.ALLOY);
+            ElectricFurnaceLayout.previewHeat(c, 1, 1, ElectricFurnaceLayout.Variant.ALLOY, recipe.value().processingTicks() * 50L);
         }
 
         @Override

@@ -9,8 +9,6 @@ import dimensionalfluxminer.client.render.CrusherRenderer;
 //? if >=26.1 {
 import dimensionalfluxminer.client.render.ElectricFurnaceRenderer;
 //?}
-import dimensionalfluxminer.client.render.GuideBookAnimation;
-import dimensionalfluxminer.client.render.GuideBookRenderer;
 //? if >=26.1 {
 import dimensionalfluxminer.client.render.MinerRenderer;
 //?} else {
@@ -27,8 +25,6 @@ import dimensionalfluxminer.client.render.TankRenderer;
 import dimensionalfluxminer.client.screen.CrusherScreen;
 import dimensionalfluxminer.client.screen.ElectricFurnaceScreen;
 //? if >=26.1 {
-import dimensionalfluxminer.client.screen.GuiTheme;
-import dimensionalfluxminer.client.screen.GuideStructureRenderer;
 import dimensionalfluxminer.client.screen.MinerScreen;
 import dimensionalfluxminer.client.screen.TankScreen;
 //?}
@@ -77,8 +73,6 @@ import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 //? if >=26.1 {
-import net.neoforged.neoforge.client.event.RegisterPictureInPictureRenderersEvent;
-import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
 import net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent;
 //?}
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
@@ -116,14 +110,45 @@ public final class DfmClient {
         ClientHooks.minerTick = MinerClientEffects::tick;
         ClientHooks.formationEffect = MinerClientEffects::formationBurst;
         ClientHooks.assemblyHighlight = MinerAssemblyHighlight::show;
-        // Using the guide opens the book in the hand first; the screen follows once it is open.
-        ClientHooks.openGuide = GuideBookAnimation::requestOpen;
+        steelframe.api.Steelframe.protectTextures(
+                "dimensionalfluxminer:textures/gui/crusher/mechanism.png",
+                "dimensionalfluxminer:textures/gui/crusher/mill.png",
+                "dimensionalfluxminer:textures/gui/crusher/mill_sheet.png",
+                "dimensionalfluxminer:textures/gui/crusher/progress_left.png",
+                "dimensionalfluxminer:textures/gui/crusher/progress_right.png",
+                "dimensionalfluxminer:textures/gui/electric_furnace/element_furnace.png",
+                "dimensionalfluxminer:textures/gui/electric_furnace/element_alloy.png",
+                "dimensionalfluxminer:textures/gui/electric_furnace/element_alloy_furnace.png",
+                "dimensionalfluxminer:textures/gui/electric_furnace/heat.png",
+                "dimensionalfluxminer:textures/gui/sprites/icon_white/smelting.png",
+                "dimensionalfluxminer:textures/gui/sprites/icon_white/smelting_alloy.png",
+                "dimensionalfluxminer:textures/gui/sprites/icon_white/smelting_alloy_furnace.png",
+                "dimensionalfluxminer:textures/gui/sprites/icon_white/smelting_alloy_terminal.png",
+                "dimensionalfluxminer:textures/gui/sprites/icon_white/smelting_alloy_furnace_separation.png",
+                "dimensionalfluxminer:textures/gui/sprites/slot/output.png",
+                "dimensionalfluxminer:textures/gui/sprites/slot/output_warning.png",
+                "dimensionalfluxminer:textures/gui/guide_icon.png",
+                "dimensionalfluxminer:textures/block/guide_book.png",
+                "dimensionalfluxminer:textures/gui/config/machine_light.png",
+                "dimensionalfluxminer:textures/gui/config/machine_dark.png",
+                "dimensionalfluxminer:textures/gui/config/icons_blue.png",
+                "dimensionalfluxminer:textures/gui/config/icons_purple.png",
+                "dimensionalfluxminer:textures/gui/config/icons_custom.png",
+                "dimensionalfluxminer:textures/gui/config/shared_appearance.png",
+                "dimensionalfluxminer:textures/gui/config/dimensional_death.png",
+                "dimensionalfluxminer:textures/gui/config/rates_miner_en_us.png",
+                "dimensionalfluxminer:textures/gui/config/rates_miner_pt_br.png",
+                "dimensionalfluxminer:textures/gui/config/rates_crusher_en_us.png",
+                "dimensionalfluxminer:textures/gui/config/rates_crusher_pt_br.png",
+                "dimensionalfluxminer:textures/gui/config/rates_furnace_en_us.png",
+                "dimensionalfluxminer:textures/gui/config/rates_furnace_pt_br.png",
+                "dimensionalfluxminer:textures/gui/config/rates_alloy_en_us.png",
+                "dimensionalfluxminer:textures/gui/config/rates_alloy_pt_br.png");
         //? if <26.1 {
         /*if (net.neoforged.fml.ModList.get().isLoaded("polymorph")) {
             dimensionalfluxminer.compat.polymorph.PolymorphClientCompat.register();
         }
         *///?}
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(GuideBookAnimation::onClientTick);
         //? if >=26.1 {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RecipesReceivedEvent received) ->
                 dimensionalfluxminer.recipe.Recipes.setClientRecipes(received.getRecipeMap()));
@@ -143,25 +168,6 @@ public final class DfmClient {
             ItemBlockRenderTypes.setRenderLayer(DfmBlocks.CORRUPTED_TALL_SEAGRASS.get(), RenderType.cutout());
         });
         *///?}
-    }
-
-    //? if >=26.1 {
-    /** Pipelines of the dark look of the machine screens. */
-    @SubscribeEvent
-    static void onRegisterPipelines(RegisterRenderPipelinesEvent event) {
-        dimensionalfluxminer.client.config.ConfigPaint.registerPipelines(event);
-        event.registerPipeline(GuiTheme.DARK_PIPELINE);
-        event.registerPipeline(GuiTheme.LIGHT_PIPELINE);
-        event.registerPipeline(dimensionalfluxminer.client.screen.IconPalette.PIPELINE);
-    //?} else {
-    /*/^* Shader of the dark look of the machine screens (reloaded with the resource packs). ^/
-    @SubscribeEvent
-    static void onRegisterShaders(net.neoforged.neoforge.client.event.RegisterShadersEvent event) throws java.io.IOException {
-        event.registerShader(new net.minecraft.client.renderer.ShaderInstance(event.getResourceProvider(), DimensionalFluxMiner.id("dark_gui"),
-                com.mojang.blaze3d.vertex.DefaultVertexFormat.POSITION_TEX), dimensionalfluxminer.client.screen.GuiTheme::setShader);
-        event.registerShader(new net.minecraft.client.renderer.ShaderInstance(event.getResourceProvider(), DimensionalFluxMiner.id("icon_palette"),
-                com.mojang.blaze3d.vertex.DefaultVertexFormat.POSITION_TEX), dimensionalfluxminer.client.screen.IconPalette::setShader);
-    *///?}
     }
 
     //? if >=26.1 {
@@ -195,11 +201,6 @@ public final class DfmClient {
         //? if >=26.1 {
         event.register(DfmMenus.MINER.get(), MinerScreen::new);
         event.register(DfmMenus.DIMENSIONAL_TANK.get(), TankScreen::new);
-    }
-
-    @SubscribeEvent
-    static void onRegisterPictureInPicture(RegisterPictureInPictureRenderersEvent event) {
-        event.register(GuideStructureRenderer.State.class, GuideStructureRenderer::new);
         //?} else {
         /*event.register(DfmMenus.MINER.get(), dimensionalfluxminer.client.screen.MinerScreen::new);
         event.register(DfmMenus.DIMENSIONAL_TANK.get(), dimensionalfluxminer.client.screen.TankScreen::new);
@@ -215,10 +216,8 @@ public final class DfmClient {
         event.registerBlockEntityRenderer(DfmBlockEntities.DIMENSIONAL_TANK.get(), TankRenderer::new);
     }
 
-    /** The guide book in the hand, on the ground and in frames (the GUI shows its flat icon). */
     @SubscribeEvent
     static void onRegisterSpecialRenderers(RegisterSpecialModelRendererEvent event) {
-        event.register(GuideBookRenderer.ID, GuideBookRenderer.Unbaked.MAP_CODEC);
         event.register(dimensionalfluxminer.client.render.TankItemRenderer.ID, dimensionalfluxminer.client.render.TankItemRenderer.Unbaked.MAP_CODEC);
         //?} else {
         /*event.registerBlockEntityRenderer(DfmBlockEntities.MINER_CONTROLLER.get(), dimensionalfluxminer.client.render.MinerRenderer::new);
@@ -247,8 +246,7 @@ public final class DfmClient {
         for (Identifier model : MinerRenderer.models()) {
             ModelRendering.register(event, model);
         }
-        for (Identifier model : GuideBookRenderer.models()) {
-            ModelRendering.register(event, model);
+    }
     //?} else {
     /*static void onRegisterModels(ModelEvent.RegisterAdditional event) {
         event.register(ModelRendering.standalone(CrusherRenderer.ROLLER_LEFT));
@@ -256,11 +254,8 @@ public final class DfmClient {
         for (ResourceLocation model : dimensionalfluxminer.client.render.MinerRenderer.models()) {
             event.register(ModelRendering.standalone(model));
         }
-        for (ResourceLocation model : GuideBookRenderer.models()) {
-            event.register(ModelRendering.standalone(model));
-    *///?}
-        }
     }
+    *///?}
 
     /** Connected textures on the loose Steel Chassis, glass and ventilation sides (every block state of each). */
     @SubscribeEvent
@@ -339,17 +334,6 @@ public final class DfmClient {
     static void onClientExtensions(RegisterClientExtensionsEvent event) {
         //? if <26.1 {
         /*event.registerItem(new IClientItemExtensions() {
-            private GuideBookRenderer renderer;
-
-            @Override
-            public BlockEntityWithoutLevelRenderer getCustomRenderer() {
-                if (renderer == null) {
-                    renderer = new GuideBookRenderer();
-                }
-                return renderer;
-            }
-        }, DfmItems.GUIDE_BOOK.get());
-        event.registerItem(new IClientItemExtensions() {
             private dimensionalfluxminer.client.render.TankItemRenderer renderer;
 
             @Override

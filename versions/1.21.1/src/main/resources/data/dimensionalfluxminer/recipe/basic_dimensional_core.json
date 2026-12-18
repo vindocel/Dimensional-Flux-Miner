@@ -2,16 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "SDS",
-    "DCD",
-    "SDS"
+    "SFS",
+    "FCF",
+    "SFS"
   ],
   "key": {
     "S": {
       "item": "dimensionalfluxminer:ingot_steel"
     },
-    "D": {
-      "item": "minecraft:diamond"
+    "F": {
+      "tag": "c:gems/dimensional_flux_shard"
     },
     "C": {
       "item": "minecraft:end_crystal"

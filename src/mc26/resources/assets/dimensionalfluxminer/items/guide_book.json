@@ -13,9 +13,9 @@
     ],
     "fallback": {
       "type": "minecraft:special",
-      "base": "dimensionalfluxminer:item/guide_book",
+      "base": "steelframe:item/guide_book",
       "model": {
-        "type": "dimensionalfluxminer:guide_book"
+        "type": "steelframe:guide_book"
       }
     }
   }

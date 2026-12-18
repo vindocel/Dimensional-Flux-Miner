@@ -189,8 +189,8 @@ Channel mode defaults to shared. Shift + click the padlock to enable an independ
 | Nutritious stick (optional) | 1 stick + 1 000 mB nutrient distillation → 1 nutritious stick; requires its item/fluid mod |
 
 Recipe viewer fluid gauges show the amount for one operation; their full appearance does not represent the tank's storage capacity.
-| Recipe (tank) | 4 Dimensional Steel Chassis, 2 Dimensional Ports, 2 Reinforced Eyes of Ender, 1 Reinforced Structural Glass |
-| Recipe (dual tank) | 2 Dimensional Tanks, 4 Reinforced Eyes of Ender, 2 Pure Steel, 1 Dimensional Steel Chassis |
+| Recipe (tank) | 4 Dimensional Steel Chassis, 2 Reinforced Eyes of Ender, 2 Dimensional Flux Shards, 1 Reinforced Structural Glass |
+| Recipe (dual tank) | 2 Dimensional Tanks, 4 Reinforced Eyes of Ender, 2 Dimensional Flux Shards, 1 Dimensional Steel Chassis |
 
 ## Other server settings
 

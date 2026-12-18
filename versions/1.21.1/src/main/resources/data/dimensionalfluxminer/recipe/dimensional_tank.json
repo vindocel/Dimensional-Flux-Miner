@@ -3,7 +3,7 @@
   "category": "misc",
   "pattern": [
     "CEC",
-    "PGP",
+    "SGS",
     "CEC"
   ],
   "key": {
@@ -13,8 +13,8 @@
     "E": {
       "item": "dimensionalfluxminer:ender_eye_reinforced"
     },
-    "P": {
-      "item": "dimensionalfluxminer:dimensional_port"
+    "S": {
+      "tag": "c:gems/dimensional_flux_shard"
     },
     "G": {
       "item": "dimensionalfluxminer:reinforced_structural_glass"

@@ -6,7 +6,7 @@
 It tunes into the frequency of the dimension it stands in and makes that dimension's ores appear out of nothing.
 
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1%20%7C%2026.1.2%20%7C%2026.3-62B47A?style=for-the-badge)](https://www.minecraft.net/)
-[![NeoForge](https://img.shields.io/badge/NeoForge-21.1.266%20%7C%2026.1.2.126%20%7C%2026.3.0.103-E07A2F?style=for-the-badge)](https://neoforged.net/)
+[![NeoForge](https://img.shields.io/badge/NeoForge-21.1.266%20%7C%2026.1.2.126%20%7C%2026.3.0.115-E07A2F?style=for-the-badge)](https://neoforged.net/)
 [![Java](https://img.shields.io/badge/Java-21%20%7C%2025-5382A1?style=for-the-badge)](https://adoptium.net/)
 [![License](https://img.shields.io/badge/License-EPL--2.0-9366DE?style=for-the-badge)](LICENSE)
 [![CI](https://img.shields.io/github/actions/workflow/status/vindocel/Dimensional-Flux-Miner/ci.yml?style=for-the-badge&label=CI)](https://github.com/vindocel/Dimensional-Flux-Miner/actions/workflows/ci.yml)
@@ -55,8 +55,9 @@ It tunes into the frequency of the dimension it stands in and makes that dimensi
 | | |
 |---|---|
 | Minecraft | **1.21.1**, **26.1.2** and **26.3** |
-| NeoForge | **21.1.266** (1.21.1), **26.1.2.126** (26.1.2), **26.3.0.103** (26.3) |
+| NeoForge | **21.1.266** (1.21.1), **26.1.2.126** (26.1.2), **26.3.0.115** (26.3) |
 | Java | **21** (1.21.1), **25** (26.x) |
+| Required dependency | **Steelframe Lib** (`steelframe` ≥ `0.1.0-beta.5`) |
 | Mod ID | `dimensionalfluxminer` |
 | License | EPL-2.0 (see [`LICENSE`](LICENSE)) |
 
@@ -218,7 +219,7 @@ Tank items show the active liquid level and their channel colors or padlock in t
 - 🪣 A single (or creative) tank item used on another tank fills it with its liquid. **Bucket mode** (sneak and use the item in the air): it pours its liquid on the ground and picks up liquid sources instead of being placed.
 - ⚡ No energy.
 - ♾️ **Creative Dimensional Tank** (creative only, for building and testing): the creative tab and the recipe viewers have one filled with each liquid of the game. It never runs out, voids what pipes send while empty and has no code; sneak and use it with an empty hand (or press Empty on its screen) to empty it.
-- 🧰 Recipes: tank = 4 Dimensional Steel Chassis + 2 Dimensional Ports + 2 Reinforced Eyes of Ender + 1 Reinforced Structural Glass; dual tank = 2 Dimensional Tanks + 4 Reinforced Eyes of Ender + 2 Pure Steel + 1 Dimensional Steel Chassis.
+- 🧰 Recipes: tank = 4 Dimensional Steel Chassis + 2 Reinforced Eyes of Ender + 2 Dimensional Flux Shards + 1 Reinforced Structural Glass; dual tank = 2 Dimensional Tanks + 4 Reinforced Eyes of Ender + 2 Dimensional Flux Shards + 1 Dimensional Steel Chassis.
 
 ---
 
@@ -294,7 +295,6 @@ Dimensional energy is the glue that holds the world together. Where the Basic co
 - 🔍 **Jade**: input / output items, the machines' own animated energy bar and the Electric Furnace's stored XP in mB.
 - ⚡ **Applied Energistics 2** (optional): the Crusher, the Electric Furnace and the Miner's energy ports draw AE from an energy cell touching them or from a quartz fiber on the cable face toward them (1 AE = 2 FE, no channel). ME cables do not connect to them.
 - 🧪 **Cognition**: the Experience Obelisk takes the Electric Furnace's Liquid Experience directly.
-- 🌀 **Dimensional Flux** (optional): adds a second Quantum Core recipe with a Dimensional Block in place of the Conduit; both recipes give the same core.
 - 🔀 **Polymorph** (optional, 1.21.1 only until it ships for 26.x): when an item in the Crusher or the Electric Furnace has more than one recipe, a button near the outputs lets you pick the result; the pick is kept per item on that machine.
 - ⏩ **Tick accelerators** (e.g. Soul Surge): every extra ticker call runs one more complete cycle at full FE cost; on the Miner only the eight bottom blocks around the terminal (the seven ports and the center chassis) are receivers.
 - 🌍 **Ores of other mods**: the Miner reads the ore features of other mods that declare `targets[].state`; the Crusher and Electric Furnace work through the common tags.
@@ -375,4 +375,4 @@ committing.
 ## 📜 License and credits
 
 - 📄 Code and original assets: **EPL-2.0** — see [`LICENSE`](LICENSE).
-- 🎨 A few machine screen sprites (panel background, slots, button background and some icons) come from an MIT-licensed project; the file list and the license text are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) (also packaged in the mod jar). Everything else was drawn for this mod.
+- 🎨 Shared UI, book guide and configuration framework: **Steelframe Lib**. Output slot highlight sprites come from an MIT-licensed project; the remaining file entries and license text are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) (also packaged in the mod jar). Everything else was drawn for this mod.

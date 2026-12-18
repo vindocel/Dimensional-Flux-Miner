@@ -2,6 +2,10 @@
 
 ## 0.2.9 (since 0.2.8)
 
+- Required **Steelframe Lib 0.1.0-beta.5+** across Minecraft 1.21.1, 26.1.2, and 26.3.
+- Migrated all machine screens, floating windows, tabs, gauges, color picker, Mods configuration screen, and the Dimensional Flux Guide onto Steelframe Lib, unifying look and feel and improving screen paint performance.
+- Enabled shared **Dimensional Flux Shard** ore generation via Steelframe Lib, added the shard and stone/deepslate ores to the creative tab, and included Dimensional Flux Shard in the Overworld mining profile (`steelframe:dimensional_flux_shard`).
+- Updated the Minecraft 26.3 build to NeoForge 26.3.0.115.
 - The guide cover now shows the guide version, which changes only when the guide's information changes.
 - Added a full-screen configuration editor under Mods, with four tabs, animated switches, contextual help, validated lists and per-option resets. Changes apply only with Done; server options are editable in a loaded singleplayer world, and script-controlled values remain read-only.
 - The configuration help panel shows an example picture for options with a visible effect: the guide's speed and energy tables, machine screen appearance and Dimensional Death.
@@ -12,7 +16,7 @@
 - The screen color is now a **theme color**: Default (blue), Purple or any custom color. It tints the metal frame of the screens, selected buttons, switches, read-outs and bars, while icons stay white (only the Electric Furnace mode icon keeps its colored terminal). The White choice was removed; saved White settings become Default.
 - The animated terminal on the front of the Miner, the Mechanical Crusher and the Electric Furnace now shows your theme color in the world, with all its animation and glow. Each player sees their own choice. Machines without power stay gray, and a powered Miner without a core still warns in yellow; the Miner's core, cage and lights keep the core color.
 - Fixed the Electric Furnace terminal not glowing on Minecraft 26.1.2 and 26.3, which made it look darker than the Crusher's.
-- Added an alternative Quantum Core recipe with a Dimensional Block in place of the Conduit, available only when Dimensional Flux is installed; the guide shows it only in that case.
+- Updated the crafting recipes using **Dimensional Flux Shard** (`#c:gems/dimensional_flux_shard`): the Quantum Core now uses a Dimensional Flux Shard instead of the Conduit (removing the old Conduit and optional Dimensional Block recipes), the Dimensional Tank replaces the two Dimensional Ports with two Dimensional Flux Shards, the Basic Dimensional Core replaces the four diamonds with Dimensional Flux Shards, the Dual Dimensional Tank replaces the two Pure Steel ingots with Dimensional Flux Shards, and the Miner Terminal adds a central Dimensional Flux Shard.
 - Fixed JEI alloy recipes on Minecraft 26.1.2 and 26.3 showing one of each ingredient; they now show the amount each craft needs (for example, 3 + 1 + 2 for an EnderIO alloy).
 - Recipe viewers now list alloys more cleanly: repeated recipes are shown once, recipes whose input or result is an empty tag are hidden, and recipes that differ only in one input's items share one entry that cycles through them.
 - Added an Electric Furnace alloy: 1 gold ingot + 1 netherite scrap make 1 netherite ingot, with or without other mods installed.
@@ -29,7 +33,7 @@
 
 - Fixed other players being able to change a personal Dimensional Tank: only its owner can now change its code, padlock, sides and automation, clear its liquid or make it public; other players can still fill and drain it. Thanks to [Navaronee](https://www.curseforge.com/members/navaronee/projects) for the report on Dimensional Flux.
 - Guide version 0.3.0: the Personal code page says that other players can only fill and drain a personal tank.
-- Updated the Minecraft 26.3 build to NeoForge 26.3.0.103.
+- Guide version 0.3.1: updated the displayed crafting recipes for the Quantum Core, Basic Dimensional Core, Miner Terminal, Dimensional Tank, and Dual Dimensional Tank to use Dimensional Flux Shards, and removed the alternative Dimensional Block recipe.
 - Added a tank recipe: one Calcite block and 250 mB of Liquid Experience produce one Nautilus Shell, explained in the guide.
 - Added Memory of the Ocean, earned by creating a Nautilus Shell in a tank.
 - The guide now shows tank recipe diagrams for experience bottles and Nautilus Shells, with fluid amounts on hover.

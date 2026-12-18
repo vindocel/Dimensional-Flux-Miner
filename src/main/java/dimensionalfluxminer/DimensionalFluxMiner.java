@@ -42,6 +42,7 @@ public final class DimensionalFluxMiner {
         /*if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) {
         *///?}
             dimensionalfluxminer.client.config.DfmConfigScreen.register(container);
+            dimensionalfluxminer.client.guide.DfmGuide.register();
         }
         DfmBlocks.BLOCKS.register(modBus);
         DfmItems.ITEMS.register(modBus);
@@ -81,7 +82,8 @@ public final class DimensionalFluxMiner {
         modBus.addListener(net.neoforged.fml.event.config.ModConfigEvent.Reloading.class, DfmConfig::onConfigChanged);
         modBus.addListener(net.neoforged.fml.event.config.ModConfigEvent.Unloading.class, DfmConfig::onConfigChanged);
         dimensionalfluxminer.compat.claims.ClaimAdapters.registerInstalled();
-        modBus.addListener(dimensionalfluxminer.compat.DarkModeCompat::onInterModEnqueue);
+        steelframe.api.material.Materials.requestGeneration(steelframe.api.material.Materials.DIMENSIONAL_FLUX_SHARD);
+        steelframe.api.Steelframe.protectScreens("dimensionalfluxminer.");
         //? if <26.1 {
         /*dimensionalfluxminer.compat.Ae2Compat.register(modBus);
         *///?}

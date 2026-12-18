@@ -34,6 +34,9 @@ public final class DfmCreativeTab {
                 output.accept(DfmItems.CREATIVE_DIMENSIONAL_TANK.get());
                 output.acceptAll(dimensionalfluxminer.tank.CreativeTanks.filledForEveryFluid(params.holders()));
                 output.accept(DfmItems.ENDER_EYE_REINFORCED.get());
+                output.accept(steelframe.api.material.Materials.SHARD.get());
+                output.accept(steelframe.api.material.Materials.SHARD_ORE_ITEM.get());
+                output.accept(steelframe.api.material.Materials.DEEPSLATE_SHARD_ORE_ITEM.get());
                 output.accept(DfmItems.INGOT_STEEL.get());
                 output.accept(DfmItems.GRAIN_CALCITE.get());
                 output.accept(DfmItems.SLAG.get());

@@ -3,12 +3,13 @@
   "category": "misc",
   "pattern": [
     "CPC",
-    "PPP",
+    "PFP",
     "CPC"
   ],
   "key": {
     "C": "dimensionalfluxminer:steel_chassis",
-    "P": "minecraft:glass_pane"
+    "P": "minecraft:glass_pane",
+    "F": "#c:gems/dimensional_flux_shard"
   },
   "result": {
     "id": "dimensionalfluxminer:miner_terminal",

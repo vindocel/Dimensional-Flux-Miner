@@ -2,16 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "ESE",
+    "EFE",
     "TCT",
-    "ESE"
+    "EFE"
   ],
   "key": {
     "E": {
       "item": "dimensionalfluxminer:ender_eye_reinforced"
     },
-    "S": {
-      "item": "dimensionalfluxminer:ingot_steel"
+    "F": {
+      "tag": "c:gems/dimensional_flux_shard"
     },
     "T": {
       "item": "dimensionalfluxminer:dimensional_tank"

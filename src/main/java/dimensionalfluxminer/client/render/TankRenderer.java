@@ -65,9 +65,9 @@ public class TankRenderer implements BlockEntityRenderer<DimensionalTankBlockEnt
     /** Display background of a locked tank: the panel's own 0x1B1D2A, slightly darker. */
     private static final int LOCKED_PANEL = 0xFF15171F;
     //? if >=26.1 {
-    private static final Identifier CHANNEL_LOCK = DimensionalFluxMiner.id("textures/gui/sprites/icon_white/lock.png");
+    private static final Identifier CHANNEL_LOCK = steelframe.api.Steelframe.id("textures/gui/icon/8/lock.png");
     //?} else {
-    /*private static final ResourceLocation CHANNEL_LOCK = DimensionalFluxMiner.id("textures/gui/sprites/icon_white/lock.png");
+    /*private static final ResourceLocation CHANNEL_LOCK = steelframe.api.Steelframe.id("textures/gui/icon/8/lock.png");
     *///?}
     private static final int LOCK_COLOR = 0xFFE5B34D;
 

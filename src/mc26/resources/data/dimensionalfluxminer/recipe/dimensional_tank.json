@@ -3,13 +3,13 @@
   "category": "misc",
   "pattern": [
     "CEC",
-    "PGP",
+    "SGS",
     "CEC"
   ],
   "key": {
     "C": "dimensionalfluxminer:steel_chassis",
     "E": "dimensionalfluxminer:ender_eye_reinforced",
-    "P": "dimensionalfluxminer:dimensional_port",
+    "S": "#c:gems/dimensional_flux_shard",
     "G": "dimensionalfluxminer:reinforced_structural_glass"
   },
   "result": {

@@ -1,6 +1,6 @@
 package dimensionalfluxminer.compat.jade;
 
-import dimensionalfluxminer.client.screen.DfmScreen;
+import dimensionalfluxminer.client.screen.MachineText;
 import dimensionalfluxminer.registry.DfmFluids;
 import java.util.Locale;
 import net.minecraft.nbt.CompoundTag;
@@ -48,7 +48,7 @@ enum MachineBarsComponent implements IBlockComponentProvider {
                 ? net.minecraft.core.BlockPos.of(data.getLong(DfmJadePlugin.MACHINE)) : accessor.getPosition();
         *///?}
         tooltip.add(MachineBarElement.energy(energy / (double) capacity,
-                Component.literal(DfmScreen.compact(energy) + " / " + DfmScreen.fe(capacity)),
+                Component.literal(MachineText.compact(energy) + " / " + MachineText.fe(capacity)),
                 dimensionalfluxminer.client.screen.GuiThemes.icons(machine),
                 dimensionalfluxminer.client.screen.GuiThemes.energyTint(machine)));
         if (data.contains(DfmJadePlugin.XP)) {

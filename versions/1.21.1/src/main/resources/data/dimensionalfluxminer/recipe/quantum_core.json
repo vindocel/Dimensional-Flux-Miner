@@ -3,7 +3,7 @@
   "category": "misc",
   "pattern": [
     "ERE",
-    "RCR",
+    "RSR",
     "ERE"
   ],
   "key": {
@@ -13,8 +13,8 @@
     "R": {
       "item": "dimensionalfluxminer:reinforced_structural_glass"
     },
-    "C": {
-      "item": "minecraft:conduit"
+    "S": {
+      "tag": "c:gems/dimensional_flux_shard"
     }
   },
   "result": {

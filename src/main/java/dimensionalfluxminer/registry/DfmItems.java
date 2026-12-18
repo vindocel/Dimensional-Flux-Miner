@@ -1,9 +1,9 @@
 package dimensionalfluxminer.registry;
 
 import dimensionalfluxminer.DimensionalFluxMiner;
-import dimensionalfluxminer.content.GuideBookItem;
 import dimensionalfluxminer.content.ReinforcedEnderEyeItem;
 import dimensionalfluxminer.tank.DimensionalTankItem;
+import steelframe.api.guide.GuideBookItem;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -70,7 +70,8 @@ public final class DfmItems {
     *///?}
 
     // Guide
-    public static final DeferredItem<GuideBookItem> GUIDE_BOOK = ITEMS.registerItem("guide_book", GuideBookItem::new,
+    public static final DeferredItem<GuideBookItem> GUIDE_BOOK = ITEMS.registerItem("guide_book",
+            props -> new GuideBookItem(props, "dimensionalfluxminer:guide"),
             //? if >=26.1 {
             () -> new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
             //?} else {

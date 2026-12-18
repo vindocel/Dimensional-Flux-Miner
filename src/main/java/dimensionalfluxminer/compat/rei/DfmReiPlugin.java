@@ -2,11 +2,12 @@ package dimensionalfluxminer.compat.rei;
 
 import dev.architectury.event.CompoundEventResult;
 import dimensionalfluxminer.client.screen.CrusherLayout;
-import dimensionalfluxminer.client.screen.DfmScreen;
 import dimensionalfluxminer.client.screen.ElectricFurnaceLayout;
-import dimensionalfluxminer.client.screen.FluidGauge;
+import dimensionalfluxminer.client.screen.MachineScreen;
 import dimensionalfluxminer.client.screen.TankRecipeLayout;
-import dimensionalfluxminer.client.screen.GuiTheme;
+import steelframe.api.paint.Canvas;
+import steelframe.api.theme.Theme;
+import steelframe.api.widget.FluidGauge;
 import dimensionalfluxminer.compat.RecipeViewerData;
 import dimensionalfluxminer.compat.RecipeViewers;
 import dimensionalfluxminer.crusher.CrusherProcessing;
@@ -24,7 +25,6 @@ import me.shedaniel.rei.api.client.plugins.REIClientPlugin;
 import me.shedaniel.rei.api.client.registry.category.CategoryRegistry;
 import me.shedaniel.rei.api.client.registry.display.DisplayCategory;
 import me.shedaniel.rei.api.client.registry.display.DisplayRegistry;
-import me.shedaniel.rei.api.client.registry.screen.ExclusionZones;
 import me.shedaniel.rei.api.client.registry.screen.ScreenRegistry;
 import me.shedaniel.rei.api.common.category.CategoryIdentifier;
 import me.shedaniel.rei.api.common.display.Display;
@@ -195,7 +195,7 @@ public final class DfmReiPlugin implements REIClientPlugin {
     @Override
     public void registerScreens(ScreenRegistry registry) {
         registry.registerFocusedStack((screen, mouse) -> {
-            if (screen instanceof DfmScreen<?> machine) {
+            if (screen instanceof MachineScreen<?> machine) {
                 Optional<EntryStack<?>> stack = machine.machineItemAt(mouse.x, mouse.y).map(item -> EntryStacks.of(item.stack()));
                 if (stack.isPresent()) {
                     return CompoundEventResult.interruptTrue(stack.get());
@@ -203,13 +203,6 @@ public final class DfmReiPlugin implements REIClientPlugin {
             }
             return CompoundEventResult.pass();
         });
-    }
-
-    @Override
-    public void registerExclusionZones(ExclusionZones zones) {
-        zones.register(Screen.class, screen -> screen instanceof DfmScreen<?> machine
-                ? machine.outsideAreas().stream().map(area -> new Rectangle(area.getX(), area.getY(), area.getWidth(), area.getHeight())).toList()
-                : List.of());
     }
 
     /** The same entries with one more tooltip line. */
@@ -303,36 +296,37 @@ public final class DfmReiPlugin implements REIClientPlugin {
                 //?} else {
                 /*widgets.add(Widgets.createDrawableWidget((GuiGraphics g, int mouseX, int mouseY, float delta) ->
                 *///?}
-                        GuiTheme.withDark(ConfigObject.getInstance().isUsingDarkTheme(), () ->
-                                TankRecipeLayout.drawEmptySideAndArrow(g, x, y, filling))));
+                        TankRecipeLayout.drawEmptySideAndArrow(Canvas.of(g, Minecraft.getInstance().font,
+                                ConfigObject.getInstance().isUsingDarkTheme() ? Theme.DARK : Theme.LIGHT), x, y, filling)));
                 widgets.add(Widgets.createSlot(new Rectangle(x + TankRecipeLayout.INPUT_ITEM_X - 1,
                         y + TankRecipeLayout.ITEM_Y - 1, 18, 18)).entries(page.inputs().getFirst()).markInput());
                 widgets.add(Widgets.createSlot(new Rectangle(x + TankRecipeLayout.OUTPUT_ITEM_X - 1,
                         y + TankRecipeLayout.ITEM_Y - 1, 18, 18)).entries(page.outputs().getFirst()).markOutput());
                 int fluidX = x + TankRecipeLayout.fluidX(filling);
                 int fluidY = y + TankRecipeLayout.FLUID_Y;
-                var fluidSlot = Widgets.createSlot(new Rectangle(fluidX, fluidY, FluidGauge.NARROW_WIDTH, FluidGauge.HEIGHT))
+                var fluidSlot = Widgets.createSlot(new Rectangle(fluidX, fluidY, FluidGauge.MIN_WIDTH, FluidGauge.HEIGHT))
                         .entries((filling ? page.inputs() : page.outputs()).get(1)).disableBackground().disableHighlight();
                 widgets.add(filling ? fluidSlot.markInput() : fluidSlot.markOutput());
                 widgets.add(tankFluidIcon(fluidSlot, fluidX, fluidY));
                 return widgets;
             }
             //? if >=26.1 {
-            widgets.add(Widgets.createDrawableWidget((g, mouseX, mouseY, delta) ->
+            widgets.add(Widgets.createDrawableWidget((g, mouseX, mouseY, delta) -> {
             //?} else {
-            /*widgets.add(Widgets.createDrawableWidget((GuiGraphics g, int mouseX, int mouseY, float delta) ->
+            /*widgets.add(Widgets.createDrawableWidget((GuiGraphics g, int mouseX, int mouseY, float delta) -> {
             *///?}
-                    GuiTheme.withDark(ConfigObject.getInstance().isUsingDarkTheme(), () -> {
-                        if (id == CRUSHING) {
-                            CrusherLayout.drawMechanism(g, x, y, CrusherLayout.WIDTH);
-                            CrusherLayout.drawPreview(g, x, y, PREVIEW_MS);
-                        } else {
-                            ElectricFurnaceLayout.Variant variant = id == SMELTING ? ElectricFurnaceLayout.Variant.FURNACE
-                                    : ElectricFurnaceLayout.Variant.ALLOY;
-                            ElectricFurnaceLayout.drawElement(g, x + 1, y + 1, variant);
-                            ElectricFurnaceLayout.previewHeat(g, x + 1, y + 1, variant, page.cycleMs());
-                        }
-                    })));
+                Canvas c = Canvas.of(g, Minecraft.getInstance().font,
+                        ConfigObject.getInstance().isUsingDarkTheme() ? Theme.DARK : Theme.LIGHT);
+                if (id == CRUSHING) {
+                    CrusherLayout.drawMechanism(c, x, y, CrusherLayout.WIDTH);
+                    CrusherLayout.drawPreview(c, x, y, PREVIEW_MS);
+                } else {
+                    ElectricFurnaceLayout.Variant variant = id == SMELTING ? ElectricFurnaceLayout.Variant.FURNACE
+                            : ElectricFurnaceLayout.Variant.ALLOY;
+                    ElectricFurnaceLayout.drawElement(c, x + 1, y + 1, variant);
+                    ElectricFurnaceLayout.previewHeat(c, x + 1, y + 1, variant, page.cycleMs());
+                }
+            }));
             if (id == CRUSHING) {
                 slot(widgets, page.inputs().getFirst(), x + CrusherLayout.INPUT_X, y + CrusherLayout.INPUT_Y, false);
                 slot(widgets, page.outputs().getFirst(), x + CrusherLayout.OUTPUT_X, y + CrusherLayout.OUTPUT_Y, true);
@@ -355,8 +349,9 @@ public final class DfmReiPlugin implements REIClientPlugin {
             return Widgets.createDrawableWidget((g, mouseX, mouseY, delta) -> {
                 if (slot.getCurrentEntry().getValue() instanceof dev.architectury.fluid.FluidStack current) {
                     var fluid = new net.neoforged.neoforge.fluids.FluidStack(current.getFluid(), (int) current.getAmount());
-                    GuiTheme.withDark(ConfigObject.getInstance().isUsingDarkTheme(), () ->
-                            FluidGauge.drawNarrow(g, x, y, fluid, fluid.getAmount()));
+                    Canvas c = Canvas.of(g, Minecraft.getInstance().font,
+                            ConfigObject.getInstance().isUsingDarkTheme() ? Theme.DARK : Theme.LIGHT);
+                    FluidGauge.draw(c, x, y, FluidGauge.MIN_WIDTH, fluid, fluid.getAmount());
                 }
             });
         }
@@ -368,8 +363,9 @@ public final class DfmReiPlugin implements REIClientPlugin {
         return Widgets.createDrawableWidget((GuiGraphics g, int mouseX, int mouseY, float delta) -> {
             if (slot.getCurrentEntry().getValue() instanceof dev.architectury.fluid.FluidStack current) {
                 var fluid = new net.neoforged.neoforge.fluids.FluidStack(current.getFluid(), (int) current.getAmount());
-                GuiTheme.withDark(ConfigObject.getInstance().isUsingDarkTheme(), () ->
-                        FluidGauge.drawNarrow(g, x, y, fluid, fluid.getAmount()));
+                Canvas c = Canvas.of(g, Minecraft.getInstance().font,
+                        ConfigObject.getInstance().isUsingDarkTheme() ? Theme.DARK : Theme.LIGHT);
+                FluidGauge.draw(c, x, y, FluidGauge.MIN_WIDTH, fluid, fluid.getAmount());
             }
         });
         *///?}

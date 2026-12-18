@@ -135,9 +135,27 @@ repositories {
         forRepository { maven("https://maven.latvian.dev/releases") { name = "LatvianModder" } }
         filter { includeGroup("dev.latvian.mods") }
     }
+    exclusiveContent {
+        forRepository {
+            ivy("https://github.com/vindocel/Steelframe/releases/download") {
+                name = "Steelframe GitHub releases"
+                patternLayout { artifact("v[revision]/[module]-[revision].[ext]") }
+                metadataSources { artifact() }
+            }
+        }
+        filter { includeGroup("steelframe.github") }
+    }
 }
 
+val steelframeVersion = providers.gradleProperty("steelframe_version").get()
+val steelframeLocal = providers.gradleProperty("steelframe_local").orNull
+
 dependencies {
+    if (steelframeLocal != null) {
+        implementation(files("$steelframeLocal/steelframe-$minecraftVersion-$steelframeVersion.jar"))
+    } else {
+        implementation("steelframe.github:steelframe-$minecraftVersion:$steelframeVersion")
+    }
     compileOnly("mezz.jei:jei-$minecraftVersion-neoforge-api:${property("jei_version")}")
     compileOnly("maven.modrinth:jade:${property("jade_version")}")
     compileOnly("maven.modrinth:ae2:${property("ae2_version")}") { isTransitive = false }
@@ -172,6 +190,7 @@ val replaceProperties = mapOf(
     "minecraft_version" to minecraftVersion,
     "minecraft_version_range" to property("minecraft_version_range") as String,
     "neo_version" to neoVersion,
+    "steelframe_version" to steelframeVersion,
     "loader_version_range" to property("loader_version_range") as String,
     "mod_id" to modId,
     "mod_name" to property("mod_name") as String,

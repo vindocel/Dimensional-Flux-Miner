@@ -18,9 +18,9 @@ import net.minecraft.world.item.ItemStack;
 *///?}
 
 public class ElectricFurnaceMenu extends MachineMenu<ElectricFurnaceBlockEntity> {
-    /** Player inventory right under the processing element (187 px panel). */
+    /** Player inventory right under the processing element (191 px panel). */
     public static final int INVENTORY_LEFT = 8;
-    public static final int INVENTORY_TOP = 105;
+    public static final int INVENTORY_TOP = 109;
 
     public ElectricFurnaceMenu(int containerId, Inventory inventory, RegistryFriendlyByteBuf buf) {
         this(containerId, inventory, buf.readBlockPos(), null);

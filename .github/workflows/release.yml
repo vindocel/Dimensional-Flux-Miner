@@ -166,6 +166,8 @@ jobs:
           curseforge-id: ${{ vars.ID_DO_CURSEFORGE }}
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
           files: ${{ steps.artifact.outputs.jar }}
+          dependencies: |
+            steelframe-lib(required){curseforge:1854421}{modrinth:XFvjc8tt}
           name: ${{ matrix.publish_version }}
           version: ${{ matrix.publish_version }}
           version-type: ${{ needs.resolve.outputs.release_type }}
@@ -183,6 +185,8 @@ jobs:
           modrinth-id: ${{ vars.ID_DO_MODRINTH }}
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
           files: ${{ steps.artifact.outputs.jar }}
+          dependencies: |
+            steelframe-lib(required){curseforge:1854421}{modrinth:XFvjc8tt}
           name: ${{ matrix.publish_version }}
           version: ${{ matrix.publish_version }}
           version-type: ${{ needs.resolve.outputs.release_type }}

@@ -3,7 +3,7 @@ package dimensionalfluxminer.compat.jade;
 //? if <26.1 {
 /*import com.mojang.math.Axis;
 *///?}
-import dimensionalfluxminer.DimensionalFluxMiner;
+import steelframe.api.Steelframe;
 //? if >=26.1 {
 import dimensionalfluxminer.client.render.FluidSprites;
 //?}
@@ -50,10 +50,10 @@ import snownee.jade.api.ui.ResizeableElement;
  */
 //? if >=26.1 {
 final class MachineBarElement extends ResizeableElement {
-    private static final Identifier ENERGY_FRAME = DimensionalFluxMiner.id("textures/gui/energy/energy_empty.png");
+    private static final Identifier ENERGY_FRAME = Steelframe.id("textures/gui/gauge/energy_empty.png");
 //?} else {
 /*final class MachineBarElement extends Element {
-    private static final ResourceLocation ENERGY_FRAME = DimensionalFluxMiner.id("textures/gui/energy/energy_empty.png");
+    private static final ResourceLocation ENERGY_FRAME = Steelframe.id("textures/gui/gauge/energy_empty.png");
 *///?}
     private static final int ENERGY_FRAME_LENGTH = 72;
     private static final int ENERGY_BORDER = 3;

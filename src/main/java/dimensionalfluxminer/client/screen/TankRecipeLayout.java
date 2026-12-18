@@ -1,11 +1,8 @@
 package dimensionalfluxminer.client.screen;
 
-//? if >=26.1 {
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-//?} else {
-/*import net.minecraft.client.gui.GuiGraphics;
-*///?}
 import net.neoforged.neoforge.fluids.FluidStack;
+import steelframe.api.paint.Canvas;
+import steelframe.api.widget.FluidGauge;
 
 /** Shared positions and tank artwork for container conversion recipe pages. */
 public final class TankRecipeLayout {
@@ -16,7 +13,7 @@ public final class TankRecipeLayout {
     public static final int ITEM_Y = 28;
     public static final int FLUID_Y = 4;
     public static final int INPUT_FLUID_X = 4;
-    public static final int OUTPUT_FLUID_X = WIDTH - INPUT_FLUID_X - FluidGauge.NARROW_WIDTH;
+    public static final int OUTPUT_FLUID_X = WIDTH - INPUT_FLUID_X - FluidGauge.MIN_WIDTH;
 
     private TankRecipeLayout() {
     }
@@ -25,16 +22,12 @@ public final class TankRecipeLayout {
         return filling ? INPUT_FLUID_X : OUTPUT_FLUID_X;
     }
 
-    //? if >=26.1 {
-    public static void drawEmptySideAndArrow(GuiGraphicsExtractor g, int x, int y, boolean filling) {
-    //?} else {
-    /*public static void drawEmptySideAndArrow(GuiGraphics g, int x, int y, boolean filling) {
-    *///?}
-        FluidGauge.drawNarrow(g, x + fluidX(!filling), y + FLUID_Y, FluidStack.EMPTY, 1);
-        int color = GuiTheme.chromeColor(0xFF888888);
-        g.fill(x + 69, y + 34, x + 79, y + 37, color);
+    public static void drawEmptySideAndArrow(Canvas c, int x, int y, boolean filling) {
+        FluidGauge.draw(c, x + fluidX(!filling), y + FLUID_Y, FluidGauge.MIN_WIDTH, FluidStack.EMPTY, 1);
+        int color = c.theme().chrome(0xFF888888);
+        c.fill(x + 69, y + 34, x + 79, y + 37, color);
         for (int i = 0; i < 6; i++) {
-            g.fill(x + 77 + i, y + 30 + i, x + 78 + i, y + 41 - i, color);
+            c.fill(x + 77 + i, y + 30 + i, x + 78 + i, y + 41 - i, color);
         }
     }
 }

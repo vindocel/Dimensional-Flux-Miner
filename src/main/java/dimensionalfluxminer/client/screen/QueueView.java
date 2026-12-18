@@ -64,7 +64,7 @@ record QueueView(List<ItemStack> prototypes, List<Long> counts) {
         long count = filled ? count(kind) : 0;
         long limit = filled ? ItemQueue.slotLimit(prototype(kind)) : ItemQueue.SLOT_LIMIT;
         Object[] args = Arrays.copyOf(prefix, prefix.length + 2);
-        args[prefix.length] = DfmScreen.compact(count);
+        args[prefix.length] = MachineText.compact(count);
         args[prefix.length + 1] = limit;
         List<Component> lines = new ArrayList<>();
         lines.add(Component.translatable(key, args));
@@ -79,7 +79,7 @@ record QueueView(List<ItemStack> prototypes, List<Long> counts) {
         List<Component> lines = new ArrayList<>();
         lines.add(header);
         for (int i = 0; i < size(); i++) {
-            lines.add(Component.literal(DfmScreen.compact(count(i)) + " x ").append(prototype(i).getHoverName()));
+            lines.add(Component.literal(MachineText.compact(count(i)) + " x ").append(prototype(i).getHoverName()));
         }
         return lines;
     }

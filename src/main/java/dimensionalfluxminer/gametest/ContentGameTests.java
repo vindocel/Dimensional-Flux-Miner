@@ -274,6 +274,84 @@ public final class ContentGameTests {
         helper.succeed();
     }
 
+    /** DFM always requests Dimensional Flux Shard generation and registers its 3% Overworld resource entry without duplicating overrides. */
+    @GameTest(template = "empty_small")
+    public static void dimensionalFluxShardGeneratesAndIsInOverworldProfile(GameTestHelper helper) {
+        helper.assertTrue(steelframe.api.material.Materials.requested(steelframe.api.material.Materials.DIMENSIONAL_FLUX_SHARD),
+                "DFM should request shard generation");
+        helper.assertTrue(steelframe.api.material.Materials.generates(steelframe.api.material.Materials.DIMENSIONAL_FLUX_SHARD),
+                "shard should generate by default when DFM is installed");
+        ServerLevel level = helper.getLevel();
+        var profile = dimensionalfluxminer.miner.profile.ResourceProfiles.get(level);
+        var shardKey = dimensionalfluxminer.registry.DfmTags.Items.common("dimensional_flux_shard").location();
+        List<dimensionalfluxminer.miner.profile.ResourceFamily> matches = profile.families().stream()
+                .filter(f -> f.key().equals(shardKey)).toList();
+        helper.assertTrue(matches.size() == 1, "expected exactly one c:dimensional_flux_shard family, got " + matches.size());
+        var family = matches.getFirst();
+        List<net.minecraft.world.item.Item> variants = family.variants().stream()
+                .map(dimensionalfluxminer.miner.profile.ResourceFamily.Variant::item).toList();
+        helper.assertTrue(variants.contains(steelframe.api.material.Materials.SHARD_ORE_ITEM.get()), "missing stone shard ore");
+        helper.assertTrue(variants.contains(steelframe.api.material.Materials.DEEPSLATE_SHARD_ORE_ITEM.get()), "missing deepslate shard ore");
+        helper.assertTrue(family.crusherOutput() == steelframe.api.material.Materials.SHARD.get(), "wrong crusher output");
+        double share = (double) family.weight() / Math.max(1, profile.totalWeight());
+        helper.assertTrue(Math.abs(share - 0.03) < 0.002, "expected ~3% share, got " + share);
+
+        var stoneCrushed = dimensionalfluxminer.crusher.CrusherProcessing.resolve(level,
+                new ItemStack(steelframe.api.material.Materials.SHARD_ORE_ITEM.get()), false);
+        helper.assertTrue(stoneCrushed.isPresent() && stoneCrushed.get().result().is(steelframe.api.material.Materials.SHARD.get()),
+                "stone shard ore should crush to dimensional flux shard");
+
+        // Simulating a duplicate override entry (such as another mod shipping the same entry) must not duplicate or double weight.
+        List<dimensionalfluxminer.miner.profile.ProfileOverride> duplicated = new java.util.ArrayList<>(
+                dimensionalfluxminer.miner.profile.ResourceProfiles.overrides());
+        duplicated.addAll(dimensionalfluxminer.miner.profile.ResourceProfiles.overrides().stream()
+                .filter(o -> o.family().map(shardKey::equals).orElse(false)).toList());
+        var merged = dimensionalfluxminer.miner.profile.ProfileBuilder.build(level, duplicated,
+                dimensionalfluxminer.miner.profile.ResourceProfiles.rules());
+        List<dimensionalfluxminer.miner.profile.ResourceFamily> mergedMatches = merged.families().stream()
+                .filter(f -> f.key().equals(shardKey)).toList();
+        helper.assertTrue(mergedMatches.size() == 1, "duplicate entries must merge into one family");
+        double mergedShare = (double) mergedMatches.getFirst().weight() / Math.max(1, merged.totalWeight());
+        helper.assertTrue(Math.abs(mergedShare - 0.03) < 0.002, "duplicate entries must not sum weight, got " + mergedShare);
+        helper.succeed();
+    }
+
+    /** Updated crafting recipes use #c:gems/dimensional_flux_shard; old Conduit, Port-tank, and Diamond-core patterns do not craft. */
+    @GameTest(template = "empty_small")
+    public static void dimensionalFluxShardRecipesCraftAndOldConduitRecipeIsRemoved(GameTestHelper helper) {
+        ItemStack shard = new ItemStack(steelframe.api.material.Materials.SHARD.get());
+        ItemStack eye = new ItemStack(DfmItems.ENDER_EYE_REINFORCED.get());
+        ItemStack glass = new ItemStack(DfmItems.REINFORCED_STRUCTURAL_GLASS.get());
+        ItemStack chassis = new ItemStack(DfmItems.STEEL_CHASSIS.get());
+        ItemStack port = new ItemStack(DfmItems.DIMENSIONAL_PORT.get());
+        ItemStack steel = new ItemStack(DfmItems.INGOT_STEEL.get());
+        ItemStack crystal = new ItemStack(Items.END_CRYSTAL);
+        ItemStack pane = new ItemStack(Items.GLASS_PANE);
+
+        ItemStack quantum = craft(helper, List.of(eye, glass, eye, glass, shard, glass, eye, glass, eye));
+        helper.assertTrue(quantum.is(DfmItems.QUANTUM_CORE.get()), "quantum core should craft with shard, got " + quantum);
+        ItemStack oldQuantum = craft(helper, List.of(eye, glass, eye, glass, new ItemStack(Items.CONDUIT), glass, eye, glass, eye));
+        helper.assertTrue(oldQuantum.isEmpty(), "old conduit quantum core recipe must not craft");
+
+        ItemStack tank = craft(helper, List.of(chassis, eye, chassis, shard, glass, shard, chassis, eye, chassis));
+        helper.assertTrue(tank.is(DfmItems.DIMENSIONAL_TANK.get()), "dimensional tank should craft with shards, got " + tank);
+        ItemStack oldTank = craft(helper, List.of(chassis, eye, chassis, port, glass, port, chassis, eye, chassis));
+        helper.assertTrue(oldTank.isEmpty(), "old port-based dimensional tank recipe must not craft");
+
+        ItemStack basicCore = craft(helper, List.of(steel, shard, steel, shard, crystal, shard, steel, shard, steel));
+        helper.assertTrue(basicCore.is(DfmItems.BASIC_DIMENSIONAL_CORE.get()), "basic core should craft with shards, got " + basicCore);
+        ItemStack oldBasicCore = craft(helper, List.of(steel, new ItemStack(Items.DIAMOND), steel, new ItemStack(Items.DIAMOND), crystal, new ItemStack(Items.DIAMOND), steel, new ItemStack(Items.DIAMOND), steel));
+        helper.assertTrue(oldBasicCore.isEmpty(), "old diamond-based basic core recipe must not craft");
+
+        ItemStack dualTank = craft(helper, List.of(eye, shard, eye, tank, chassis, tank, eye, shard, eye));
+        helper.assertTrue(dualTank.is(DfmItems.DIMENSIONAL_DUAL_TANK.get()), "dual tank should craft with shards, got " + dualTank);
+
+        ItemStack terminal = craft(helper, List.of(chassis, pane, chassis, pane, shard, pane, chassis, pane, chassis));
+        helper.assertTrue(terminal.is(DfmItems.MINER_TERMINAL.get()), "miner terminal should craft with shard, got " + terminal);
+
+        helper.succeed();
+    }
+
     private static ItemStack craft(GameTestHelper helper, List<ItemStack> grid) {
         CraftingInput input = CraftingInput.of(3, 3, grid);
         //? if >=26.1 {

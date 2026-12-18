@@ -33,14 +33,14 @@ Around it: the **Mechanical Crusher**, the **Electric Furnace**, the **Dimension
 - ⚙️ **New configuration screen** in Mods: four tabs, clear explanations with example pictures, animated switches, list editors and resets. Edit gameplay settings in a loaded singleplayer world and save with Done; multiplayer and script-controlled settings are read-only.
 - ⚡ **Lower default energy costs**: 88% less FE for mining, crushing and smelting; 90% less for alloys, at the same speeds.
 - 🎨 **Theme color**: pick Default (blue), Purple or any color. The screen frame, buttons, read-outs and the energy bar follow it, and so does the glowing terminal on the front of your Miner, Crusher and Electric Furnace. Icons stay white.
-- 🌀 **Dimensional Flux installed?** The Quantum Core can also be crafted with a Dimensional Block instead of a Conduit.
-
 - 🐚 **Craft Nautilus Shells** in the single tank with calcite and Liquid Experience.
 - 🏆 **Memory of the Ocean** rewards creating a Nautilus Shell in a tank.
 - 📖 **Visual guide recipes** show Nautilus Shell and experience bottle conversions, with fluid amounts on hover.
 - 🔒 **Tank padlocks on 26.3** now require Shift + left click.
 - 🎨 **Refined side buttons** have smaller frames and an adjusted chest icon.
-- 🧱 **Minecraft 26.3** now uses NeoForge 26.3.0.103.
+- 🧩 **Powered by Steelframe Lib (required dependency)**: machine screens, floating windows, tabs, color picker, configuration UI, and the animated Dimensional Flux Guide now run on Steelframe Lib (`0.1.0-beta.5+`).
+- 💠 **Dimensional Flux Shard**: world ore generation (stone and deepslate), creative tab items, Overworld Miner profile support (`steelframe:dimensional_flux_shard`), and updated official recipes for the Quantum Core (replacing the Conduit), Basic Dimensional Core, Miner Terminal, Dimensional Tank, and Dual Dimensional Tank.
+- 🧱 **Minecraft 26.3** now uses NeoForge 26.3.0.115.
 - 🌳 **Corrupted Wood**: Dimensional Death turns natural trees into Corrupted Wood and their vines into corrupted vines, with a full purple wood set to craft from it. Your builds stay untouched.
 - 🌾 **Corrupted Tall Grass**: tall grass and large ferns now turn into a two-block corrupted plant, and Corrupted Grass has the vanilla grass shape.
 - 🍂 **Purple falling leaves** under corrupted trees on 26.1.2 and 26.3.
@@ -190,9 +190,9 @@ Forge your first **Pure Steel** and the guide is yours. The book opens in your h
 | | |
 |---|---|
 | Minecraft | 1.21.1, 26.1.2 and 26.3 |
-| Loader | NeoForge 21.1.266+ (1.21.1), 26.1.2.126+ (26.1.2), 26.3.0.103+ (26.3) |
+| Loader | NeoForge 21.1.266+ (1.21.1), 26.1.2.126+ (26.1.2), 26.3.0.115+ (26.3) |
 | Java | 21 (1.21.1), 25 (26.x) |
-| Required mods | none |
+| Required mods | **Steelframe Lib** (`0.1.0-beta.5+`) |
 
 ---
 

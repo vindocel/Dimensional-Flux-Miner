@@ -4,7 +4,9 @@ import dev.emi.emi.api.EmiEntrypoint;
 import dev.emi.emi.api.EmiPlugin;
 import dev.emi.emi.api.EmiRegistry;
 import dev.emi.emi.api.stack.EmiStackInteraction;
-import dimensionalfluxminer.client.screen.DfmScreen;
+import dimensionalfluxminer.client.screen.MachineScreen;
+import steelframe.api.paint.Canvas;
+import steelframe.api.theme.Theme;
 import dev.emi.emi.api.recipe.BasicEmiRecipe;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.stack.EmiIngredient;
@@ -14,7 +16,7 @@ import dimensionalfluxminer.DimensionalFluxMiner;
 import dimensionalfluxminer.client.screen.CrusherLayout;
 import dimensionalfluxminer.client.screen.ElectricFurnaceLayout;
 //? if <26.1 {
-/*import dimensionalfluxminer.client.screen.FluidGauge;
+/*import steelframe.api.widget.FluidGauge;
 import dimensionalfluxminer.client.screen.TankRecipeLayout;
 *///?}
 import dimensionalfluxminer.compat.RecipeViewerData;
@@ -73,18 +75,10 @@ public class DfmEmiPlugin implements EmiPlugin {
         // Machine items are drawn by the screen, not in vanilla slots: R / U work on them through this provider. It is
         // generic because EMI matches class providers on the exact screen class (each machine has its own subclass).
         // Not clickable: mouse clicks stay with the screen, which takes and places the items.
-        registry.addGenericStackProvider((screen, x, y) -> screen instanceof DfmScreen<?> machine
+        registry.addGenericStackProvider((screen, x, y) -> screen instanceof MachineScreen<?> machine
                 ? machine.machineItemAt(x, y).map(item -> new EmiStackInteraction(EmiStack.of(item.stack()), null, false))
                         .orElse(EmiStackInteraction.EMPTY)
                 : EmiStackInteraction.EMPTY);
-        // The side tabs and the open windows (also while dragged) are kept free of EMI's lists.
-        registry.addGenericExclusionArea((screen, consumer) -> {
-            if (screen instanceof DfmScreen<?> machine) {
-                for (var area : machine.outsideAreas()) {
-                    consumer.accept(new dev.emi.emi.api.widget.Bounds(area.getX(), area.getY(), area.getWidth(), area.getHeight()));
-                }
-            }
-        });
         registry.addCategory(CRUSHING);
         registry.addCategory(SMELTING);
         registry.addCategory(ALLOYING);
@@ -131,8 +125,9 @@ public class DfmEmiPlugin implements EmiPlugin {
         @Override
         public void addWidgets(WidgetHolder widgets) {
             widgets.addDrawable(0, 0, CrusherLayout.WIDTH, CrusherLayout.HEIGHT, (g, mouseX, mouseY, delta) -> {
-                CrusherLayout.drawMechanism(g, 0, 0, CrusherLayout.WIDTH);
-                CrusherLayout.drawPreview(g, 0, 0, PREVIEW_MS);
+                Canvas c = Canvas.of(g, Minecraft.getInstance().font, Theme.LIGHT);
+                CrusherLayout.drawMechanism(c, 0, 0, CrusherLayout.WIDTH);
+                CrusherLayout.drawPreview(c, 0, 0, PREVIEW_MS);
             });
             widgets.addSlot(inputs.getFirst(), CrusherLayout.INPUT_X, CrusherLayout.INPUT_Y).drawBack(false);
             var output = widgets.addSlot(outputs.getFirst(), CrusherLayout.OUTPUT_X, CrusherLayout.OUTPUT_Y)
@@ -162,8 +157,9 @@ public class DfmEmiPlugin implements EmiPlugin {
         @Override
         public void addWidgets(WidgetHolder widgets) {
             widgets.addDrawable(0, 0, ELEMENT_W, ELEMENT_H, (g, mouseX, mouseY, delta) -> {
-                ElectricFurnaceLayout.drawElement(g, 1, 1, ElectricFurnaceLayout.Variant.FURNACE);
-                ElectricFurnaceLayout.previewHeat(g, 1, 1, ElectricFurnaceLayout.Variant.FURNACE, display.cookTicks() * 50L);
+                Canvas c = Canvas.of(g, Minecraft.getInstance().font, Theme.LIGHT);
+                ElectricFurnaceLayout.drawElement(c, 1, 1, ElectricFurnaceLayout.Variant.FURNACE);
+                ElectricFurnaceLayout.previewHeat(c, 1, 1, ElectricFurnaceLayout.Variant.FURNACE, display.cookTicks() * 50L);
             });
             widgets.addSlot(inputs.getFirst(), 1 + ElectricFurnaceLayout.INPUT_X[0], 1 + ElectricFurnaceLayout.INPUT_Y).drawBack(false);
             var output = widgets.addSlot(outputs.getFirst(), 1 + ElectricFurnaceLayout.Variant.FURNACE.outputX[0], 1 + ElectricFurnaceLayout.OUTPUT_Y)
@@ -196,8 +192,8 @@ public class DfmEmiPlugin implements EmiPlugin {
 
         @Override
         public void addWidgets(WidgetHolder widgets) {
-            widgets.addDrawable(0, 0, TankRecipeLayout.WIDTH, TankRecipeLayout.HEIGHT,
-                    (g, mouseX, mouseY, delta) -> TankRecipeLayout.drawEmptySideAndArrow(g, 0, 0, filling));
+            widgets.addDrawable(0, 0, TankRecipeLayout.WIDTH, TankRecipeLayout.HEIGHT, (g, mouseX, mouseY, delta) ->
+                    TankRecipeLayout.drawEmptySideAndArrow(Canvas.of(g, Minecraft.getInstance().font, Theme.LIGHT), 0, 0, filling));
             widgets.addSlot(inputs.getFirst(), TankRecipeLayout.INPUT_ITEM_X - 1, TankRecipeLayout.ITEM_Y - 1);
             widgets.addSlot(outputs.getFirst(), TankRecipeLayout.OUTPUT_ITEM_X - 1, TankRecipeLayout.ITEM_Y - 1).recipeContext(this);
             FluidSlot slot = widgets.add(new FluidSlot(fluid, TankRecipeLayout.fluidX(filling), TankRecipeLayout.FLUID_Y));
@@ -216,7 +212,7 @@ public class DfmEmiPlugin implements EmiPlugin {
 
         @Override
         public dev.emi.emi.api.widget.Bounds getBounds() {
-            return new dev.emi.emi.api.widget.Bounds(x, y, FluidGauge.NARROW_WIDTH, FluidGauge.HEIGHT);
+            return new dev.emi.emi.api.widget.Bounds(x, y, FluidGauge.MIN_WIDTH, FluidGauge.HEIGHT);
         }
 
         @Override
@@ -229,7 +225,7 @@ public class DfmEmiPlugin implements EmiPlugin {
             if (shown.getKey() instanceof net.minecraft.world.level.material.Fluid fluid) {
                 var stack = new net.neoforged.neoforge.fluids.FluidStack(fluid.builtInRegistryHolder(), (int) shown.getAmount(),
                         shown.getComponentChanges());
-                FluidGauge.drawNarrow(g, x, y, stack, stack.getAmount());
+                FluidGauge.draw(Canvas.of(g, Minecraft.getInstance().font, Theme.LIGHT), x, y, FluidGauge.MIN_WIDTH, stack, stack.getAmount());
             }
         }
     }
@@ -256,8 +252,9 @@ public class DfmEmiPlugin implements EmiPlugin {
         @Override
         public void addWidgets(WidgetHolder widgets) {
             widgets.addDrawable(0, 0, ELEMENT_W, ELEMENT_H, (g, mouseX, mouseY, delta) -> {
-                ElectricFurnaceLayout.drawElement(g, 1, 1, ElectricFurnaceLayout.Variant.ALLOY);
-                ElectricFurnaceLayout.previewHeat(g, 1, 1, ElectricFurnaceLayout.Variant.ALLOY, cycleMs);
+                Canvas c = Canvas.of(g, Minecraft.getInstance().font, Theme.LIGHT);
+                ElectricFurnaceLayout.drawElement(c, 1, 1, ElectricFurnaceLayout.Variant.ALLOY);
+                ElectricFurnaceLayout.previewHeat(c, 1, 1, ElectricFurnaceLayout.Variant.ALLOY, cycleMs);
             });
             for (int i = 0; i < 3; i++) {
                 EmiIngredient input = i < inputs.size() ? inputs.get(i) : EmiStack.EMPTY;

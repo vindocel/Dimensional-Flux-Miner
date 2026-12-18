@@ -6,8 +6,9 @@ Gameplay numbers are in [BALANCE.md](BALANCE.md); releases are in [RELEASING.md]
 ## Minecraft versions (Stonecutter)
 
 The branch builds Minecraft 1.21.1 (NeoForge 21.1.266, Java 21), 26.1.2 (NeoForge 26.1.2.126, Java 25) and 26.3
-(NeoForge 26.3.0.103, Java 25) with Stonecutter: `settings.gradle.kts` lists them, `versions/<minecraft>/gradle.properties`
-holds each one's own values and `build.gradle.kts` builds each as the Gradle project `:<minecraft>`.
+(NeoForge 26.3.0.115, Java 25) with Stonecutter: `settings.gradle.kts` lists them, `versions/<minecraft>/gradle.properties`
+holds each one's own values (and root `gradle.properties` declares `steelframe_version=0.1.0-beta.5` resolved from
+GitHub Releases) and `build.gradle.kts` builds each as the Gradle project `:<minecraft>`.
 
 - One `src/main/java` for all of them. Where the API differs, Stonecutter conditions (`//? if >=26.1 {` … `//?} else {`
   … `//?}`, and `>=26.3` for what only 26.3 has) choose the lines; Git holds the 26.1.2 layout (the other versions'
@@ -69,29 +70,11 @@ Everything lives under `src/main/java/dimensionalfluxminer`.
 | `advancement` | Custom advancement trigger, including nearby-player awards after completed tank conversions |
 | `network` | Payloads (menu sync, Miner assembly outline, formation burst, effective configuration and script ownership) |
 | `compat` | Optional integrations, never loaded unless the other mod is present: `emi`, `jei`, `rei`, `jade`, `claims` (FTB Chunks and Open Parties and Claims, by reflection), `kubejs` (server script events, loaded only by KubeJS through `kubejs.plugins.txt`), `polymorph` (recipe choice on the Crusher and Electric Furnace screens, registered only when Polymorph is loaded), `ForbiddenArcanusRecipes` (reads the Clibano melting and alloys from their encoded data, no dependency), `ae2` (all three versions: `Ae2Power` joins the ME network only through an adjacent energy cell or a quartz fiber facing the side; `Ae2Parts` gives the side screens the part facing the machine; `Ae2TestParts` places cables for the GameTests), always called through `compat.Ae2Compat` |
-| `mixin` | Corrupted Water particles, sunlight on corrupted terrain, the dark-screen shader on textures drawn as screen chrome (`GuiGraphicsThemeMixin`) |
-| `client` | Renderers, screens, the guide (including live tank conversion diagrams and fluid-amount tooltips), sounds, particles, `ConnectedTextureModel` (connected textures of the loose chassis, glass and vents). Common code reaches it only through `machine.ClientHooks`; the EMI, JEI, REI and Jade plugins are client side and may use it |
+| `mixin` | Client-side Corrupted Water particle mixin (`ParticleEngineCorruptedWaterMixin`) |
+| `client` | Renderers, Steelframe-backed screens (`MachineScreen` extending `SteelframeContainerScreen`, `SideConfigWindow`, `MinerSideWindow`, `ThemeWindow`, `CrusherScreen`, `ElectricFurnaceScreen`, `MinerScreen`, `TankScreen`), Steelframe Guide (`DfmGuide`), Steelframe config (`DfmConfigScreen`), `DfmClient` screen/texture protection (`Steelframe.protectScreens`/`protectTextures`), sounds, particles, `ConnectedTextureModel` (connected textures of the loose chassis, glass and vents). Common code reaches it only through `machine.ClientHooks`; the EMI, JEI, REI and Jade plugins are client side and may use it |
 
-**Light / dark screens** (`client/screen`): `GuiTheme` holds the look of the screen being drawn. Gray parts are drawn
-inside `GuiTheme.chrome` (panel background, slots, button backgrounds, machine artwork, energy frame); in the dark
-look their textures go through the `dark_gui` core shader (gray pixels keep 32% of their brightness, colored pixels
-keep their color), and grays drawn with `fill` use `GuiTheme.gray`. Items, liquids and the navy screens are never
-drawn inside `chrome`. Icons use one source image each in `icon_white/`; `GuiIcon` draws them centered at native size.
-`IconPalette` uses one `icon_palette` pipeline with the desired RGB in vertex color, so arbitrary colors do not create pipelines.
-The shader multiplies neutral pixels by that RGB while preserving colored details and grayscale shading. Icons are drawn
-white; only the separate furnace terminal and mixed-mode separator layers take the theme color (`IconColor`: blue
-#45E5E9 by default, purple #C6A5FF or custom). Only the alloy half receives the terminal overlay in mixed mode; the separator is drawn last.
-`CustomColorWindow` edits a draft through HSV sliders and a hex field, showing only the color swatch and code, with explicit Apply/Cancel.
-The 18x18 preview uses `ColorSwatch`, sharing the sunken slot bevel with tank channel code colors. `GuiThemes` keeps
-`allCustomColor` and per-machine `customColors` alongside the existing preset IDs, preserving scope switches and old files.
-The initial custom choice is orange (#EF8B32). An inactive former cyan default is normalized to orange; active custom choices remain intact.
-`GuiTheme` caches custom glass gradients/rim and display text colors when RGB changes. Their hue/saturation follow the custom theme color
-while retaining the base palette brightness for readable text and dark glass, including neutral and very dark choices.
-`ThemeAccent` derives the frame and control shades from the theme color, as the Steelframe screens of Dimensional Flux do:
-selected buttons and lit switches use a deep shade (HSL lightness 0.36, top 0.50, bottom 0.24), the hover outline 0.58,
-and `MetalFrame` passes every band, ear and rivet color through `ThemeAccent.band` (theme hue, muted saturation, 82% of
-the steel lightness; gray choices keep the steel 10% darker). The blue theme keeps the plain steel and the teal controls.
-Selected icon buttons keep white icons over the deep fill; disabled controls stay gray.
+**Light / dark screens & themes** (`client/screen`): `MachineScreen` builds panels, floating `Window`s, `Tab`s, `EnergyGauge`, `FluidGauge`, and `ColorPicker` via Steelframe Lib `0.1.0-beta.5`. `GuiThemes` persists global and per-machine dark-mode switches, presets (`Default` / blue `#45E5E9`, `Purple` `#8347EB`, or `Custom` starting at `#EF8B32`), and volume in `config/dimensionalfluxminer-themes.json`, while `IconColor` maps them to Steelframe `Theme` / `Accent` (keeping `Redstone` red `#E8453C` and route semantics distinct) and terminal tinting. `Steelframe.protectScreens` and `Steelframe.protectTextures` keep DFM screens and guide artwork isolated from external dark-mode mods without custom GUI shaders or GUI mixins.
+
 **Terminal color in the world** (`client/render/TerminalTint`): the animated terminal textures of the Miner, Crusher and
 Electric Furnace are neutral gray and sit on tint layer 0 (`neoforge_TintIndex 0` in the OBJ materials, `tintindex` in
 the furnace JSON). The Crusher and the Furnace register a block tint source (26.x `BlockTintSources`, 1.21.1 `BlockColor`)
@@ -100,23 +83,14 @@ that reads `GuiThemes.terminalRgb(pos)` and returns white while the machine is o
 of its controller position while powered with a core (`MinerVisualStage.themedTerminal`); the no-core yellow and the
 off gray keep their art. The colored ring around each screen is part of the tinted terminal layer, so it follows the
 color; off machines show it gray. Choosing a color marks the chunks of the machines seen on this client for rebuilding.
-The volume controls use editable `icon_white/minus.png` and `plus.png` sprites without font shadows. Label colors come from
-`GuiTheme.title/heading/subheading`. Inside `chrome` the mod's own shader is always used (Darkness 1.0 in the light
-look). `compat.DarkModeCompat` registers shader exceptions with Dark Mode Everywhere.
-`ScreenPaletteMixin` wraps screen extraction and deferred tooltips in `ScreenPaletteGuard`, which temporarily
-suspends Dark Mode and Dark Mode Everywhere palette overrides for screens in the mod's package, restoring them in
-`finally`. `DarkModeTextureMixin` optionally excludes the mod's namespace from Dark Mode's texture recoloring
-during resource loading. These adapters require no external mod dependency.
-The Polymorph button is drawn through `GuiTheme.drawOnMachineScreen`. The choice is the player's
-own: `GuiThemes` keeps it in `config/dimensionalfluxminer-themes.json` (apply-to-all switch, its color, one color per
-machine by world, dimension and position); `ThemeWindow` is the Settings tab's window.
+The polymorphic recipe button integrates with Steelframe screen areas (`steelframeAreas()`).
 | `gametest` | In-world GameTests (see [Tests](#tests)) |
 
 `src/test/java` holds the JUnit tests. They see no Minecraft class, so only pure math is tested there.
 
 ## The machines
 
-`client.config` registers the Mods configuration factory and keeps an opening snapshot separate from the editable draft. `DfmConfigScreen` groups appearance and real server options into four tabs; `ConfigListScreen` returns only validated local lists. `ConfigPreview` maps options to example pictures in `textures/gui/config` (per-language guide tables with en_us fallback; appearance pictures follow the draft value). `ConfigPaint` uses exact-color GUI pipelines on 26.x, with version-specific shaders for RenderPearl on 26.3. `GuiThemes` exposes global preferences without a machine position. Server saves run on the integrated server thread, validate every changed key, reject script-owned keys and broadcast effective values. `DfmConfig` keeps received values and script ownership separate from the local sparse KubeJS overrides; an integrated server never imports its own complete snapshot as overrides. No remote editing packet exists.
+`client.config` registers the Mods configuration factory via `DfmConfigScreen`, built on Steelframe `ConfigScreen` with four tabs (`Appearance`, `Miner`, `Machines`, `World and tanks`), draft state isolation, list editors, contextual help, and live/static previews. `GuiThemes` exposes global preferences without a machine position. Server saves run on the integrated server thread, validate every changed key, reject script-owned keys and broadcast effective values. `DfmConfig` keeps received values and script ownership separate from the local sparse KubeJS overrides; an integrated server never imports its own complete snapshot as overrides. No remote editing packet exists.
 
 ### Crusher and Electric Furnace
 

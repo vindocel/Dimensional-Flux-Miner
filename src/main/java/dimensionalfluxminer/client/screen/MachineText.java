@@ -2,11 +2,16 @@ package dimensionalfluxminer.client.screen;
 
 import dimensionalfluxminer.machine.RedstoneMode;
 import java.util.List;
+import java.util.Locale;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import steelframe.api.theme.Theme;
 
-/** Shared texts of the single-block machine screens. */
-final class MachineText {
+/** Shared texts and number formatting of the single-block machine screens. */
+public final class MachineText {
+    static final int SCREEN_WARN = 0xFFFFD04A;
+    static final int SCREEN_ERROR = 0xFFFF5A5A;
+
     private MachineText() {
     }
 
@@ -23,15 +28,15 @@ final class MachineText {
     }
 
     /** Status line for the inner screens. */
-    static Component statusLine(CompoundTag d) {
+    static Component statusLine(CompoundTag d, Theme theme) {
         //? if >=26.1 {
         int color = switch (d.getStringOr("status", "")) {
         //?} else {
         /*int color = switch (d.getString("status")) {
         *///?}
-            case "running" -> DfmScreen.screenText();
-            case "output_blocked", "redstone_halt", "no_energy" -> DfmScreen.SCREEN_ERROR;
-            default -> DfmScreen.SCREEN_WARN;
+            case "running" -> theme.accent().displayText();
+            case "output_blocked", "redstone_halt", "no_energy" -> SCREEN_ERROR;
+            default -> SCREEN_WARN;
         };
         return status(d).copy().withColor(color & 0xFFFFFF);
     }
@@ -48,9 +53,9 @@ final class MachineText {
 
     static Component energyLine(CompoundTag d) {
         //? if >=26.1 {
-        return Component.translatable("gui.dimensionalfluxminer.energy", DfmScreen.fe(d.getLongOr("fe", 0L)), DfmScreen.fe(Math.max(1, d.getLongOr("fe_capacity", 0L))));
+        return Component.translatable("gui.dimensionalfluxminer.energy", fe(d.getLongOr("fe", 0L)), fe(Math.max(1, d.getLongOr("fe_capacity", 0L))));
         //?} else {
-        /*return Component.translatable("gui.dimensionalfluxminer.energy", DfmScreen.fe(d.getLong("fe")), DfmScreen.fe(Math.max(1, d.getLong("fe_capacity"))));
+        /*return Component.translatable("gui.dimensionalfluxminer.energy", fe(d.getLong("fe")), fe(Math.max(1, d.getLong("fe_capacity"))));
         *///?}
     }
 
@@ -58,9 +63,40 @@ final class MachineText {
         return List.of(
                 energyLine(d),
                 //? if >=26.1 {
-                Component.translatable("gui.dimensionalfluxminer.power_limit", DfmScreen.fe(d.getLongOr("power", 0L)) + "/t"));
+                Component.translatable("gui.dimensionalfluxminer.power_limit", fe(d.getLongOr("power", 0L)) + "/t"));
                 //?} else {
-                /*Component.translatable("gui.dimensionalfluxminer.power_limit", DfmScreen.fe(d.getLong("power")) + "/t"));
+                /*Component.translatable("gui.dimensionalfluxminer.power_limit", fe(d.getLong("power")) + "/t"));
                 *///?}
+    }
+
+    public static String compact(long value) {
+        if (value < 1000) {
+            return Long.toString(value);
+        }
+        if (value < 1_000_000) {
+            return trim(value / 1000.0) + "k";
+        }
+        if (value < 1_000_000_000L) {
+            return trim(value / 1_000_000.0) + "M";
+        }
+        return trim(value / 1_000_000_000.0) + "G";
+    }
+
+    private static String trim(double v) {
+        return v >= 100 ? String.format(Locale.ROOT, "%.0f", v) : String.format(Locale.ROOT, "%.1f", v);
+    }
+
+    public static String fe(long value) {
+        return compact(value) + " FE";
+    }
+
+    public static String number(double value) {
+        if (value >= 100) {
+            return String.format(Locale.ROOT, "%.0f", value);
+        }
+        if (value >= 1) {
+            return String.format(Locale.ROOT, "%.2f", value);
+        }
+        return String.format(Locale.ROOT, "%.4f", value);
     }
 }

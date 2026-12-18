@@ -103,8 +103,9 @@ public final class ProgressionGameTests {
     }
 
     /**
-     * Which items can be made from vanilla items, following the mod's recipes in order: crafting at once, Crusher
-     * recipes once a Crusher exists, Electric Furnace alloys once an Electric Furnace exists. Returns the step each item becomes available.
+     * Which items can be made from vanilla items and world-generated Dimensional Flux Shards, following the mod's recipes
+     * in order: crafting at once, Crusher recipes once a Crusher exists, Electric Furnace alloys once an Electric Furnace
+     * exists. Returns the step each item becomes available.
      * A step only uses what earlier steps made, so the result never depends on the order the recipes are listed in.
      */
     private static Map<Item, Integer> reachable(ServerLevel level, boolean withCrushing, boolean withAlloying) {
@@ -148,7 +149,9 @@ public final class ProgressionGameTests {
                     /*for (ItemStack option : ingredient.getItems()) {
                     *///?}
                         String ns = BuiltInRegistries.ITEM.getKey(option.getItem()).getNamespace();
-                        if (ns.equals("minecraft") || known.contains(option.getItem())) {
+                        boolean shardBase = option.getItem() == steelframe.api.material.Materials.SHARD.get()
+                                && steelframe.api.material.Materials.generates(steelframe.api.material.Materials.DIMENSIONAL_FLUX_SHARD);
+                        if (ns.equals("minecraft") || shardBase || known.contains(option.getItem())) {
                             any = true;
                             break;
                         }

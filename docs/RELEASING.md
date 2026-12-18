@@ -59,6 +59,7 @@ For example, `v0.2.9-beta.2` publishes beta.2 store versions; it does not update
 The workflow resolves the selection, then builds, runs GameTests and validates each selected JAR in separate jobs.
 Only after **every selected build passes** can the store upload jobs start. The validated artifacts are transferred
 between jobs and checked again before upload. Only the upload jobs use the `management` environment and store secrets.
+Modrinth and CurseForge uploads declare **Steelframe Lib** (`steelframe-lib`) as a required dependency (`steelframe >= 0.1.0-beta.5`).
 
 ## Completing missing store uploads
 

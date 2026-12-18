@@ -3,7 +3,7 @@
   "category": "misc",
   "pattern": [
     "CPC",
-    "PPP",
+    "PFP",
     "CPC"
   ],
   "key": {
@@ -12,6 +12,9 @@
     },
     "P": {
       "item": "minecraft:glass_pane"
+    },
+    "F": {
+      "tag": "c:gems/dimensional_flux_shard"
     }
   },
   "result": {

@@ -17,6 +17,7 @@ import net.minecraft.client.server.IntegratedServer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.storage.LevelResource;
 import net.neoforged.fml.loading.FMLPaths;
+import steelframe.api.theme.Theme;
 
 /**
  * The player's own settings of the machines, kept on this computer (never sent to the server, so every player has them
@@ -78,6 +79,11 @@ public final class GuiThemes {
             return allDark;
         }
         return MACHINES.getOrDefault(key(pos), allDark);
+    }
+
+    /** Steelframe theme of the machine at {@code pos} in the player's current world and dimension. */
+    static synchronized Theme theme(BlockPos pos) {
+        return (dark(pos) ? Theme.DARK : Theme.LIGHT).withAccent(icons(pos).accent(customRgb(pos)));
     }
 
     /** Chooses the look for this machine, or for every machine while {@link #applyToAll} is on. */

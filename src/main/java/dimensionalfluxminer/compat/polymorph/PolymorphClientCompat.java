@@ -5,8 +5,6 @@ import com.illusivesoulworks.polymorph.api.client.base.AbstractRecipesWidget;
 import com.illusivesoulworks.polymorph.api.client.base.PersistentRecipesWidget;
 import dimensionalfluxminer.client.screen.CrusherScreen;
 import dimensionalfluxminer.client.screen.ElectricFurnaceScreen;
-import dimensionalfluxminer.client.screen.GuiTheme;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.inventory.Slot;
@@ -44,12 +42,6 @@ public final class PolymorphClientCompat {
         @Override
         public Slot getOutputSlot() {
             return anchor;
-        }
-
-        /** The button and its list take the light or dark look of the machine screen. */
-        @Override
-        public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-            GuiTheme.drawOnMachineScreen(containerScreen, () -> super.render(graphics, mouseX, mouseY, partialTick));
         }
     }
 }

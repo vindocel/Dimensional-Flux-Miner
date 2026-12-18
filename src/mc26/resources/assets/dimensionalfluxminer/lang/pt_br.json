@@ -783,6 +783,8 @@
   "config.dimensionalfluxminer.description.electric_furnace.furnaceEnergyPerThreeItems": "Custo de três itens de entrada da fornalha. Divida por três para obter um item: 6000 significa 2000 FE por entrada. O Upgrade de eficiência reduz pela metade.",
   "config.dimensionalfluxminer.option.electric_furnace.externalAlloyRecipeTypes": "Tipos externos de receitas de liga",
   "config.dimensionalfluxminer.description.electric_furnace.externalAlloyRecipeTypes": "IDs de tipos opcionais de receitas aceitas como ligas. Só usa receitas compatíveis de mods instalados.",
+  "config.dimensionalfluxminer.option.worldgen.enableOreGeneration": "Gerar minérios de fragmento",
+  "config.dimensionalfluxminer.description.worldgen.enableOreGeneration": "Gera minérios de Fragmento de Fluxo Dimensional em novos chunks do Overworld. Os minérios já gerados ficam. Continuam sendo gerados enquanto outro mod instalado pedir por eles.",
   "config.dimensionalfluxminer.option.corruption.enabled": "Morte Dimensional",
   "config.dimensionalfluxminer.description.corruption.enabled": "Permite que o Núcleo Básico corrompa o terreno para obter matéria. Desativado, ele não consegue extrair matéria.",
   "config.dimensionalfluxminer.option.corruption.blockedDimensions": "Dimensões protegidas",

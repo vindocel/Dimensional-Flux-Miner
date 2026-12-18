@@ -82,7 +82,8 @@ public final class DimensionalFluxMiner {
         modBus.addListener(net.neoforged.fml.event.config.ModConfigEvent.Reloading.class, DfmConfig::onConfigChanged);
         modBus.addListener(net.neoforged.fml.event.config.ModConfigEvent.Unloading.class, DfmConfig::onConfigChanged);
         dimensionalfluxminer.compat.claims.ClaimAdapters.registerInstalled();
-        steelframe.api.material.Materials.requestGeneration(steelframe.api.material.Materials.DIMENSIONAL_FLUX_SHARD);
+        steelframe.api.material.Materials.requestGeneration(steelframe.api.material.Materials.DIMENSIONAL_FLUX_SHARD,
+                DfmConfig::oreGeneration);
         steelframe.api.Steelframe.protectScreens("dimensionalfluxminer.");
         //? if <26.1 {
         /*dimensionalfluxminer.compat.Ae2Compat.register(modBus);

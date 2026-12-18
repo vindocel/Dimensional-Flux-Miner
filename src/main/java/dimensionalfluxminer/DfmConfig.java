@@ -96,6 +96,12 @@ public final class DfmConfig {
                     /*() -> "", o -> o instanceof String s && ResourceLocation.tryParse(s) != null);
                     *///?}
 
+    public static final ModConfigSpec.BooleanValue ORE_GENERATION = BUILDER
+            .comment("Dimensional Flux Shard ores: generate them in new Overworld chunks. Turning it off does not remove ores",
+                    "already generated. The ores are shared with Steelframe Lib: they still generate while another installed",
+                    "mod (such as Dimensional Flux) asks for them, unless Steelframe's own server config sets them to NEVER.")
+            .define("worldgen.enableOreGeneration", true);
+
     public static final ModConfigSpec.BooleanValue CORRUPTION_ENABLED = BUILDER
             .comment("Dimensional Death: whether the Basic Core may corrupt terrain at all. When false the Basic Core finds",
                     "no matter to drain (it never gets DM without corrupting); the Stabilized Core is not affected.")
@@ -497,6 +503,11 @@ public final class DfmConfig {
         *///?}
         var item = id == null ? null : net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(id).orElse(null);
         return item == null || item == net.minecraft.world.item.Items.AIR ? net.minecraft.world.item.Items.DIAMOND : item;
+    }
+
+    /** Whether this mod asks Steelframe for the shard ores now (read each time a vein is about to be placed). */
+    public static boolean oreGeneration() {
+        return value(ORE_GENERATION);
     }
 
     public static boolean tankAnarchyMode() {

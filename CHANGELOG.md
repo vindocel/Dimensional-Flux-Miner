@@ -5,6 +5,7 @@
 - Required **Steelframe Lib 0.1.0-beta.5+** across Minecraft 1.21.1, 26.1.2, and 26.3.
 - Migrated all machine screens, floating windows, tabs, gauges, color picker, Mods configuration screen, and the Dimensional Flux Guide onto Steelframe Lib, unifying look and feel and improving screen paint performance.
 - Enabled shared **Dimensional Flux Shard** ore generation via Steelframe Lib, added the shard and stone/deepslate ores to the creative tab, and included Dimensional Flux Shard in the Overworld mining profile (`steelframe:dimensional_flux_shard`).
+- Added the **Generate shard ores** option (`worldgen.enableOreGeneration`, World tab) to stop this mod from generating Dimensional Flux Shard ores in new chunks. The ores still generate while another installed mod, such as Dimensional Flux, asks for them.
 - Updated the Minecraft 26.3 build to NeoForge 26.3.0.115.
 - The guide cover now shows the guide version, which changes only when the guide's information changes.
 - Added a full-screen configuration editor under Mods, with four tabs, animated switches, contextual help, validated lists and per-option resets. Changes apply only with Done; server options are editable in a loaded singleplayer world, and script-controlled values remain read-only.

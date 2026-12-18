@@ -748,6 +748,8 @@
   "config.dimensionalfluxminer.description.electric_furnace.furnaceEnergyPerThreeItems": "Cost of three furnace input items. Divide by three for one item: 6000 means 2000 FE per input. The Efficiency Upgrade halves it.",
   "config.dimensionalfluxminer.option.electric_furnace.externalAlloyRecipeTypes": "External alloy recipe types",
   "config.dimensionalfluxminer.description.electric_furnace.externalAlloyRecipeTypes": "Optional recipe type IDs accepted as alloys. Only compatible recipes from installed mods are used.",
+  "config.dimensionalfluxminer.option.worldgen.enableOreGeneration": "Generate shard ores",
+  "config.dimensionalfluxminer.description.worldgen.enableOreGeneration": "Generate Dimensional Flux Shard ores in new Overworld chunks. Existing ores stay. They still generate while another installed mod asks for them.",
   "config.dimensionalfluxminer.option.corruption.enabled": "Dimensional Death",
   "config.dimensionalfluxminer.description.corruption.enabled": "Allow the Basic Core to corrupt terrain to obtain matter. When disabled, it cannot harvest matter.",
   "config.dimensionalfluxminer.option.corruption.blockedDimensions": "Protected dimensions",

@@ -39,8 +39,9 @@ Resource packs can replace the single white icon sources, including `icon_white/
    - [2.2 Mechanical Crusher](#22-mechanical-crusher)
    - [2.3 Electric Furnace](#23-electric-furnace)
    - [2.4 Dimensional Death](#24-dimensional-death)
-   - [2.5 Dimensional Tanks](#25-dimensional-tanks)
-   - [2.6 Complete example](#26-complete-example)
+   - [2.5 Shard ores](#25-shard-ores)
+   - [2.6 Dimensional Tanks](#26-dimensional-tanks)
+   - [2.7 Complete example](#27-complete-example)
 
 **Part II: Datapacks**
 
@@ -148,6 +149,7 @@ to use fixed costs; a nonempty power list or a KubeJS override continues to take
 | `electric_furnace.externalAlloyRecipeTypes` | list of recipe type IDs | `["enderio:alloy_smelting", "oritech:foundry"]` | empty list | n/a |
 | `miner.speedByLevel`, `crusher.speedByLevel`, `electric_furnace.speedByLevel` | empty, or a list of exactly 10 decimals (operations per tick) | `[]` | `0.0001` each | `64` each |
 | `miner.powerByLevel`, `crusher.powerByLevel`, `electric_furnace.furnacePowerByLevel`, `electric_furnace.alloyPowerByLevel` | empty, or a list of exactly 10 integers (FE/t) | `[]` | `1` each | `64000000000` each |
+| `worldgen.enableOreGeneration` | true / false | `true` | n/a | n/a |
 | `corruption.enabled` | true / false | `true` | n/a | n/a |
 | `corruption.blockedDimensions` | list of dimension IDs | `[]` | n/a | n/a |
 | `corruption.respectSpawnProtection` | true / false | `true` | n/a | n/a |
@@ -379,7 +381,18 @@ Which blocks and creatures are affected is controlled by tags, see [7](#7-dimens
 > [!NOTE]
 > Turning the corruption off or protecting an area never reverts land that is already corrupted.
 
-### 2.5 Dimensional Tanks
+### 2.5 Shard ores
+
+| Key | What it does |
+|---|---|
+| `worldgen.enableOreGeneration` | `false`: this mod stops asking for the Dimensional Flux Shard ores in new Overworld chunks. Ores already generated stay. The ores belong to Steelframe Lib, so they still generate while another installed mod (such as Dimensional Flux) asks for them; to turn them off for every mod, set `dimensional_flux_shard` to `NEVER` in Steelframe Lib's config |
+
+```toml
+[worldgen]
+	enableOreGeneration = true
+```
+
+### 2.6 Dimensional Tanks
 
 | Key | What it does |
 |---|---|
@@ -395,7 +408,7 @@ Which blocks and creatures are affected is controlled by tags, see [7](#7-dimens
 
 **Not configurable:** the capacity of 128 000 mB per chamber and the 16 colors of the code.
 
-### 2.6 Complete example
+### 2.7 Complete example
 
 The full file with its default values:
 
@@ -419,6 +432,9 @@ The full file with its default values:
 	speedByLevel = []
 	furnacePowerByLevel = []
 	alloyPowerByLevel = []
+
+[worldgen]
+	enableOreGeneration = true
 
 [corruption]
 	enabled = true
